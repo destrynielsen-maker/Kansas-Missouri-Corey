@@ -1,31 +1,31 @@
 {
-  "source_snapshot": "2026-11-28T13:20:26+00:00",
-  "total_records": 781,
+  "source_snapshot": "2026-11-29T13:20:42+00:00",
+  "total_records": 791,
   "site_stats": {
-    "unique_sites": 765,
+    "unique_sites": 775,
     "multiple_permit_sites": 6,
     "permits_on_multiple_permit_sites": 22
   },
   "by_category": {
-    "Single-family": 535,
+    "Single-family": 543,
     "Commercial": 100,
-    "Addition": 91,
+    "Addition": 93,
     "Multifamily": 55
   },
   "by_state": {
-    "MO": 489,
-    "KS": 292
+    "MO": 500,
+    "KS": 291
   },
   "direct_record_count": 0,
-  "public_search_count": 781,
+  "public_search_count": 791,
   "issues_to_review": [],
   "jurisdictions": {
     "Independence, MO": {
-      "unique_sites": 33,
+      "unique_sites": 32,
       "multiple_permit_sites": 0,
       "permits_on_multiple_permit_sites": 0,
       "inspection_evidence": {
-        "field_not_published": 33
+        "field_not_published": 32
       },
       "timeline_dates": {
         "application_date": 0,
@@ -34,20 +34,20 @@
         "finaled_date": 0,
         "warnings": 0
       },
-      "count": 33,
-      "earliest_issue": "2026-07-31",
+      "count": 32,
+      "earliest_issue": "2026-08-04",
       "latest_issue": "2026-11-24",
       "categories": {
         "Single-family": 14,
-        "Addition": 12,
+        "Addition": 11,
         "Commercial": 6,
         "Multifamily": 1
       },
       "statuses": {
-        "Status not published": 33
+        "Status not published": 32
       },
       "link_kinds": {
-        "search": 33
+        "search": 32
       },
       "missing_address": 0,
       "missing_valuation": 0,
@@ -61,7 +61,7 @@
         {
           "permit_type": "Residential",
           "work_class": "Addition",
-          "count": 9
+          "count": 8
         },
         {
           "permit_type": "Commercial",
@@ -188,45 +188,45 @@
       }
     },
     "Kansas City, MO": {
-      "unique_sites": 352,
+      "unique_sites": 365,
       "multiple_permit_sites": 6,
       "permits_on_multiple_permit_sites": 22,
       "inspection_evidence": {
-        "date_not_reported": 196,
-        "inspection_recorded": 172
+        "date_not_reported": 206,
+        "inspection_recorded": 175
       },
       "timeline_dates": {
-        "application_date": 368,
-        "last_inspection_date": 172,
+        "application_date": 381,
+        "last_inspection_date": 175,
         "expiration_date": 0,
         "finaled_date": 0,
         "warnings": 0
       },
-      "count": 368,
-      "earliest_issue": "2026-07-31",
-      "latest_issue": "2026-11-20",
+      "count": 381,
+      "earliest_issue": "2026-08-03",
+      "latest_issue": "2026-11-26",
       "categories": {
-        "Single-family": 213,
+        "Single-family": 223,
         "Commercial": 73,
-        "Addition": 48,
+        "Addition": 51,
         "Multifamily": 34
       },
       "statuses": {
-        "Issued": 360,
+        "Issued": 373,
         "Open-Active": 7,
         "Issued - Subject To Conditions": 1
       },
       "link_kinds": {
-        "search": 368
+        "search": 381
       },
       "missing_address": 0,
-      "missing_valuation": 367,
+      "missing_valuation": 380,
       "zero_valuation": 0,
       "top_types": [
         {
           "permit_type": "CPPU - Building (Residential)",
           "work_class": "Single Family - New",
-          "count": 213
+          "count": 223
         },
         {
           "permit_type": "CPPU - Building (Commercial)",
@@ -236,7 +236,7 @@
         {
           "permit_type": "CPPU - Building (Residential)",
           "work_class": "Single Family - Addition",
-          "count": 36
+          "count": 39
         },
         {
           "permit_type": "CPPU - Building (Residential)",
@@ -257,17 +257,8 @@
       "samples_by_category": {
         "Single-family": [
           {
-            "permit": "CPBR-2026-02570",
-            "date": "2026-10-13",
-            "type": "CPPU - Building (Residential)",
-            "class": "Single Family - New",
-            "project": "SINGLE FAMILY",
-            "address_present": true,
-            "direct_record": false
-          },
-          {
-            "permit": "CPBR-2026-02489",
-            "date": "2026-10-29",
+            "permit": "CPBR-2026-02864",
+            "date": "2026-11-22",
             "type": "CPPU - Building (Residential)",
             "class": "Single Family - New",
             "project": "",
@@ -275,8 +266,17 @@
             "direct_record": false
           },
           {
-            "permit": "CPBR-2026-02523",
-            "date": "2026-10-29",
+            "permit": "CPBR-2026-02856",
+            "date": "2026-11-23",
+            "type": "CPPU - Building (Residential)",
+            "class": "Single Family - New",
+            "project": "",
+            "address_present": true,
+            "direct_record": false
+          },
+          {
+            "permit": "CPBR-2026-02515",
+            "date": "2026-11-24",
             "type": "CPPU - Building (Residential)",
             "class": "Single Family - New",
             "project": "",
@@ -315,37 +315,37 @@
         ],
         "Commercial": [
           {
-            "permit": "CPBC-2026-01073",
-            "date": "2026-10-29",
+            "permit": "CPBC-2026-01119",
+            "date": "2026-11-02",
             "type": "CPPU - Building (Commercial)",
             "class": "New",
-            "project": "The Eden at Tiffany Square",
+            "project": "Staley Corners Storage Complex",
             "address_present": true,
             "direct_record": false
           },
           {
-            "permit": "CPBC-2026-01075",
-            "date": "2026-10-29",
+            "permit": "CPBC-2026-01120",
+            "date": "2026-11-02",
             "type": "CPPU - Building (Commercial)",
             "class": "New",
-            "project": "The Eden at Tiffany Square",
+            "project": "Staley Corners Storage Complex",
             "address_present": true,
             "direct_record": false
           },
           {
-            "permit": "CPBC-2026-01076",
-            "date": "2026-10-29",
+            "permit": "CPBC-2026-01121",
+            "date": "2026-11-02",
             "type": "CPPU - Building (Commercial)",
             "class": "New",
-            "project": "The Eden at Tiffany Square",
+            "project": "Staley Corners Storage Complex",
             "address_present": true,
             "direct_record": false
           }
         ],
         "Addition": [
           {
-            "permit": "CPBR-2026-02703",
-            "date": "2026-10-30",
+            "permit": "CPBR-2026-02877",
+            "date": "2026-11-23",
             "type": "CPPU - Building (Residential)",
             "class": "Single Family - Addition",
             "project": "",
@@ -353,8 +353,8 @@
             "direct_record": false
           },
           {
-            "permit": "CPBR-2026-02741",
-            "date": "2026-11-02",
+            "permit": "CPBR-2026-02855",
+            "date": "2026-11-24",
             "type": "CPPU - Building (Residential)",
             "class": "Single Family - Addition",
             "project": "",
@@ -362,8 +362,8 @@
             "direct_record": false
           },
           {
-            "permit": "CPBR-2026-02399",
-            "date": "2026-11-11",
+            "permit": "CPBR-2026-02954",
+            "date": "2026-11-26",
             "type": "CPPU - Building (Residential)",
             "class": "Single Family - Addition",
             "project": "",
@@ -376,43 +376,43 @@
       }
     },
     "Lee's Summit, MO": {
-      "unique_sites": 88,
+      "unique_sites": 87,
       "multiple_permit_sites": 0,
       "permits_on_multiple_permit_sites": 0,
       "inspection_evidence": {
-        "field_not_published": 88
+        "field_not_published": 87
       },
       "timeline_dates": {
         "application_date": 0,
         "last_inspection_date": 0,
-        "expiration_date": 87,
+        "expiration_date": 86,
         "finaled_date": 0,
         "warnings": 0
       },
-      "count": 88,
-      "earliest_issue": "2026-07-31",
+      "count": 87,
+      "earliest_issue": "2026-08-04",
       "latest_issue": "2026-11-24",
       "categories": {
-        "Single-family": 75,
+        "Single-family": 74,
         "Commercial": 7,
         "Multifamily": 6
       },
       "statuses": {
-        "Issued": 86,
+        "Issued": 85,
         "Issued - Partial": 1,
         "Permit(s) Issued ": 1
       },
       "link_kinds": {
-        "search": 88
+        "search": 87
       },
       "missing_address": 0,
-      "missing_valuation": 88,
+      "missing_valuation": 87,
       "zero_valuation": 0,
       "top_types": [
         {
           "permit_type": "NEW SINGLE FAMILY",
           "work_class": "(empty)",
-          "count": 75
+          "count": 74
         },
         {
           "permit_type": "NEW COMMERCIAL",
@@ -524,11 +524,11 @@
       }
     },
     "Olathe, KS": {
-      "unique_sites": 174,
+      "unique_sites": 173,
       "multiple_permit_sites": 0,
       "permits_on_multiple_permit_sites": 0,
       "inspection_evidence": {
-        "field_not_published": 174
+        "field_not_published": 173
       },
       "timeline_dates": {
         "application_date": 0,
@@ -537,19 +537,19 @@
         "finaled_date": 0,
         "warnings": 0
       },
-      "count": 174,
-      "earliest_issue": "2026-07-31",
+      "count": 173,
+      "earliest_issue": "2026-08-03",
       "latest_issue": "2026-11-25",
       "categories": {
-        "Single-family": 155,
+        "Single-family": 154,
         "Commercial": 10,
         "Multifamily": 9
       },
       "statuses": {
-        "Issued": 174
+        "Issued": 173
       },
       "link_kinds": {
-        "search": 174
+        "search": 173
       },
       "missing_address": 0,
       "missing_valuation": 0,
@@ -558,7 +558,7 @@
         {
           "permit_type": "Building - Residential",
           "work_class": "Single Family",
-          "count": 155
+          "count": 154
         },
         {
           "permit_type": "Building - Commercial",

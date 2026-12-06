@@ -1,23 +1,23 @@
 {
-  "source_snapshot": "2026-12-05T13:20:36+00:00",
-  "total_records": 750,
+  "source_snapshot": "2026-12-06T13:20:28+00:00",
+  "total_records": 740,
   "site_stats": {
-    "unique_sites": 734,
+    "unique_sites": 724,
     "multiple_permit_sites": 6,
     "permits_on_multiple_permit_sites": 22
   },
   "by_category": {
-    "Single-family": 513,
+    "Single-family": 506,
     "Commercial": 93,
-    "Addition": 91,
+    "Addition": 88,
     "Multifamily": 53
   },
   "by_state": {
-    "MO": 469,
-    "KS": 281
+    "MO": 465,
+    "KS": 275
   },
   "direct_record_count": 0,
-  "public_search_count": 750,
+  "public_search_count": 740,
   "issues_to_review": [],
   "jurisdictions": {
     "Independence, MO": {
@@ -188,45 +188,45 @@
       }
     },
     "Kansas City, MO": {
-      "unique_sites": 338,
+      "unique_sites": 334,
       "multiple_permit_sites": 6,
       "permits_on_multiple_permit_sites": 22,
       "inspection_evidence": {
         "date_not_reported": 203,
-        "inspection_recorded": 151
+        "inspection_recorded": 147
       },
       "timeline_dates": {
-        "application_date": 354,
-        "last_inspection_date": 151,
+        "application_date": 350,
+        "last_inspection_date": 147,
         "expiration_date": 0,
         "finaled_date": 0,
         "warnings": 0
       },
-      "count": 354,
-      "earliest_issue": "2026-08-07",
+      "count": 350,
+      "earliest_issue": "2026-08-10",
       "latest_issue": "2026-11-30",
       "categories": {
-        "Single-family": 204,
+        "Single-family": 201,
         "Commercial": 66,
-        "Addition": 50,
+        "Addition": 49,
         "Multifamily": 34
       },
       "statuses": {
-        "Issued": 348,
+        "Issued": 344,
         "Open-Active": 5,
         "Issued - Subject To Conditions": 1
       },
       "link_kinds": {
-        "search": 354
+        "search": 350
       },
       "missing_address": 0,
-      "missing_valuation": 353,
+      "missing_valuation": 349,
       "zero_valuation": 0,
       "top_types": [
         {
           "permit_type": "CPPU - Building (Residential)",
           "work_class": "Single Family - New",
-          "count": 204
+          "count": 201
         },
         {
           "permit_type": "CPPU - Building (Commercial)",
@@ -246,7 +246,7 @@
         {
           "permit_type": "CPPU - Building (Commercial)",
           "work_class": "Addition",
-          "count": 12
+          "count": 11
         },
         {
           "permit_type": "CPPU - Building (Residential)",
@@ -524,11 +524,11 @@
       }
     },
     "Olathe, KS": {
-      "unique_sites": 162,
+      "unique_sites": 160,
       "multiple_permit_sites": 0,
       "permits_on_multiple_permit_sites": 0,
       "inspection_evidence": {
-        "field_not_published": 162
+        "field_not_published": 160
       },
       "timeline_dates": {
         "application_date": 0,
@@ -537,19 +537,19 @@
         "finaled_date": 0,
         "warnings": 0
       },
-      "count": 162,
-      "earliest_issue": "2026-08-07",
+      "count": 160,
+      "earliest_issue": "2026-08-10",
       "latest_issue": "2026-11-30",
       "categories": {
-        "Single-family": 143,
+        "Single-family": 141,
         "Commercial": 10,
         "Multifamily": 9
       },
       "statuses": {
-        "Issued": 162
+        "Issued": 160
       },
       "link_kinds": {
-        "search": 162
+        "search": 160
       },
       "missing_address": 0,
       "missing_valuation": 0,
@@ -558,7 +558,7 @@
         {
           "permit_type": "Building - Residential",
           "work_class": "Single Family",
-          "count": 143
+          "count": 141
         },
         {
           "permit_type": "Building - Commercial",
@@ -572,12 +572,12 @@
         },
         {
           "permit_type": "Building - Commercial",
-          "work_class": "New Commercial",
+          "work_class": "New Warehouse / Industrial",
           "count": 3
         },
         {
           "permit_type": "Building - Commercial",
-          "work_class": "New Warehouse / Industrial",
+          "work_class": "New Commercial",
           "count": 3
         },
         {
@@ -652,15 +652,6 @@
         ],
         "Commercial": [
           {
-            "permit": "BC26-0193",
-            "date": "2026-11-05",
-            "type": "Building - Commercial",
-            "class": "New Commercial",
-            "project": "NEW COMMERCIAL - BROGDEN COFFEE & CAR WASH",
-            "address_present": true,
-            "direct_record": false
-          },
-          {
             "permit": "BC26-0167",
             "date": "2026-11-13",
             "type": "Building - Commercial",
@@ -677,6 +668,15 @@
             "project": "NEW CONSTRUCTION - HEDGE INDUSTRIAL PARK NORTH - WAREHOUSE - SHELL",
             "address_present": true,
             "direct_record": false
+          },
+          {
+            "permit": "BC26-0113",
+            "date": "2026-09-29",
+            "type": "Building - Commercial",
+            "class": "New Commercial",
+            "project": "NEW CONSTRUCTION - HOMEWOOD SUITES HOTEL",
+            "address_present": true,
+            "direct_record": false
           }
         ],
         "Addition": [],
@@ -685,34 +685,34 @@
       }
     },
     "Overland Park, KS": {
-      "unique_sites": 119,
+      "unique_sites": 115,
       "multiple_permit_sites": 0,
       "permits_on_multiple_permit_sites": 0,
       "inspection_evidence": {
-        "inspection_recorded": 94,
+        "inspection_recorded": 90,
         "date_not_reported": 25
       },
       "timeline_dates": {
-        "application_date": 119,
-        "last_inspection_date": 94,
-        "expiration_date": 119,
+        "application_date": 115,
+        "last_inspection_date": 90,
+        "expiration_date": 115,
         "finaled_date": 0,
         "warnings": 0
       },
-      "count": 119,
-      "earliest_issue": "2026-08-07",
+      "count": 115,
+      "earliest_issue": "2026-08-11",
       "latest_issue": "2026-12-02",
       "categories": {
-        "Single-family": 79,
-        "Addition": 31,
+        "Single-family": 77,
+        "Addition": 29,
         "Multifamily": 5,
         "Commercial": 4
       },
       "statuses": {
-        "Issued": 119
+        "Issued": 115
       },
       "link_kinds": {
-        "search": 119
+        "search": 115
       },
       "missing_address": 0,
       "missing_valuation": 0,
@@ -721,17 +721,17 @@
         {
           "permit_type": "Building (Residential)",
           "work_class": "New Single Family",
-          "count": 79
+          "count": 77
         },
         {
           "permit_type": "Building (Residential)",
           "work_class": "Addition",
-          "count": 22
+          "count": 21
         },
         {
           "permit_type": "Building (Residential)",
           "work_class": "Addition + Remodel",
-          "count": 7
+          "count": 6
         },
         {
           "permit_type": "Building (Residential)",

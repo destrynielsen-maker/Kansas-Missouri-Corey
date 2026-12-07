@@ -1,5 +1,5 @@
 {
-  "source_snapshot": "2026-12-06T13:20:28+00:00",
+  "source_snapshot": "2026-12-07T13:22:48+00:00",
   "total_records": 740,
   "site_stats": {
     "unique_sites": 724,
@@ -8,8 +8,8 @@
   },
   "by_category": {
     "Single-family": 506,
-    "Commercial": 93,
-    "Addition": 88,
+    "Commercial": 92,
+    "Addition": 89,
     "Multifamily": 53
   },
   "by_state": {
@@ -524,11 +524,11 @@
       }
     },
     "Olathe, KS": {
-      "unique_sites": 160,
+      "unique_sites": 157,
       "multiple_permit_sites": 0,
       "permits_on_multiple_permit_sites": 0,
       "inspection_evidence": {
-        "field_not_published": 160
+        "field_not_published": 157
       },
       "timeline_dates": {
         "application_date": 0,
@@ -537,19 +537,19 @@
         "finaled_date": 0,
         "warnings": 0
       },
-      "count": 160,
+      "count": 157,
       "earliest_issue": "2026-08-10",
-      "latest_issue": "2026-11-30",
+      "latest_issue": "2026-12-03",
       "categories": {
-        "Single-family": 141,
-        "Commercial": 10,
-        "Multifamily": 9
+        "Single-family": 139,
+        "Multifamily": 9,
+        "Commercial": 9
       },
       "statuses": {
-        "Issued": 160
+        "Issued": 157
       },
       "link_kinds": {
-        "search": 160
+        "search": 157
       },
       "missing_address": 0,
       "missing_valuation": 0,
@@ -558,7 +558,7 @@
         {
           "permit_type": "Building - Residential",
           "work_class": "Single Family",
-          "count": 141
+          "count": 139
         },
         {
           "permit_type": "Building - Commercial",
@@ -584,18 +584,13 @@
           "permit_type": "Building - Commercial",
           "work_class": "Footing/Foundation",
           "count": 3
-        },
-        {
-          "permit_type": "Building - Commercial",
-          "work_class": "Building Shell",
-          "count": 1
         }
       ],
       "samples_by_category": {
         "Single-family": [
           {
-            "permit": "BR26-1418",
-            "date": "2026-11-18",
+            "permit": "BR26-1440",
+            "date": "2026-11-30",
             "type": "Building - Residential",
             "class": "Single Family",
             "project": "SFR",
@@ -603,8 +598,8 @@
             "direct_record": false
           },
           {
-            "permit": "BR26-1440",
-            "date": "2026-11-30",
+            "permit": "BR26-1418",
+            "date": "2026-11-18",
             "type": "Building - Residential",
             "class": "Single Family",
             "project": "SFR",
@@ -652,15 +647,6 @@
         ],
         "Commercial": [
           {
-            "permit": "BC26-0167",
-            "date": "2026-11-13",
-            "type": "Building - Commercial",
-            "class": "Building Shell",
-            "project": "SHELL - LONE ELM COMMERCE CENTER - BUILDING 6",
-            "address_present": true,
-            "direct_record": false
-          },
-          {
             "permit": "BC26-0046",
             "date": "2026-09-09",
             "type": "Building - Commercial",
@@ -677,6 +663,15 @@
             "project": "NEW CONSTRUCTION - HOMEWOOD SUITES HOTEL",
             "address_present": true,
             "direct_record": false
+          },
+          {
+            "permit": "BC26-0193",
+            "date": "2026-11-05",
+            "type": "Building - Commercial",
+            "class": "New Commercial",
+            "project": "NEW COMMERCIAL - BROGDEN PROPERTIES - OLYMPIC CAR WASH",
+            "address_present": true,
+            "direct_record": false
           }
         ],
         "Addition": [],
@@ -685,34 +680,34 @@
       }
     },
     "Overland Park, KS": {
-      "unique_sites": 115,
+      "unique_sites": 118,
       "multiple_permit_sites": 0,
       "permits_on_multiple_permit_sites": 0,
       "inspection_evidence": {
-        "inspection_recorded": 90,
-        "date_not_reported": 25
+        "inspection_recorded": 91,
+        "date_not_reported": 27
       },
       "timeline_dates": {
-        "application_date": 115,
-        "last_inspection_date": 90,
-        "expiration_date": 115,
+        "application_date": 118,
+        "last_inspection_date": 91,
+        "expiration_date": 118,
         "finaled_date": 0,
-        "warnings": 0
+        "warnings": 1
       },
-      "count": 115,
+      "count": 118,
       "earliest_issue": "2026-08-11",
-      "latest_issue": "2026-12-02",
+      "latest_issue": "2026-12-04",
       "categories": {
-        "Single-family": 77,
-        "Addition": 29,
+        "Single-family": 79,
+        "Addition": 30,
         "Multifamily": 5,
         "Commercial": 4
       },
       "statuses": {
-        "Issued": 115
+        "Issued": 118
       },
       "link_kinds": {
-        "search": 115
+        "search": 118
       },
       "missing_address": 0,
       "missing_valuation": 0,
@@ -721,12 +716,12 @@
         {
           "permit_type": "Building (Residential)",
           "work_class": "New Single Family",
-          "count": 77
+          "count": 79
         },
         {
           "permit_type": "Building (Residential)",
           "work_class": "Addition",
-          "count": 21
+          "count": 22
         },
         {
           "permit_type": "Building (Residential)",
@@ -785,11 +780,11 @@
             "direct_record": false
           },
           {
-            "permit": "BLD-R-2026-01851",
-            "date": "2026-11-03",
+            "permit": "BLD-R-2026-01884",
+            "date": "2026-12-04",
             "type": "Building (Residential)",
             "class": "New Single Family",
-            "project": "SFR, Covered Porch and Unf Basement  (2024 IRC)",
+            "project": "SFR, Covered Porch and Finished Basement (2018 IRC)",
             "address_present": true,
             "direct_record": false
           }

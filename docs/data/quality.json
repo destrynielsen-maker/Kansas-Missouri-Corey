@@ -1,23 +1,23 @@
 {
-  "source_snapshot": "2026-12-08T13:21:43+00:00",
-  "total_records": 754,
+  "source_snapshot": "2026-12-09T13:25:40+00:00",
+  "total_records": 742,
   "site_stats": {
-    "unique_sites": 738,
+    "unique_sites": 726,
     "multiple_permit_sites": 6,
     "permits_on_multiple_permit_sites": 22
   },
   "by_category": {
-    "Single-family": 516,
-    "Commercial": 94,
-    "Addition": 91,
-    "Multifamily": 53
+    "Single-family": 507,
+    "Commercial": 93,
+    "Addition": 90,
+    "Multifamily": 52
   },
   "by_state": {
-    "MO": 479,
+    "MO": 467,
     "KS": 275
   },
   "direct_record_count": 0,
-  "public_search_count": 754,
+  "public_search_count": 742,
   "issues_to_review": [],
   "jurisdictions": {
     "Independence, MO": {
@@ -35,13 +35,13 @@
         "warnings": 0
       },
       "count": 31,
-      "earliest_issue": "2026-08-10",
-      "latest_issue": "2026-11-30",
+      "earliest_issue": "2026-08-12",
+      "latest_issue": "2026-12-08",
       "categories": {
-        "Single-family": 14,
-        "Addition": 10,
+        "Single-family": 13,
+        "Addition": 9,
         "Commercial": 6,
-        "Multifamily": 1
+        "Multifamily": 3
       },
       "statuses": {
         "Status not published": 31
@@ -56,17 +56,22 @@
         {
           "permit_type": "Residential",
           "work_class": "Single Family New Construction",
-          "count": 14
+          "count": 13
         },
         {
           "permit_type": "Residential",
           "work_class": "Addition",
-          "count": 8
+          "count": 7
         },
         {
           "permit_type": "Commercial",
           "work_class": "New Building w/o Health",
           "count": 4
+        },
+        {
+          "permit_type": "Residential",
+          "work_class": "Duplex",
+          "count": 2
         },
         {
           "permit_type": "Commercial",
@@ -120,6 +125,24 @@
             "date": "2026-10-07",
             "type": "Commercial",
             "class": "Multi-Family",
+            "project": "",
+            "address_present": true,
+            "direct_record": false
+          },
+          {
+            "permit": "2026-05015",
+            "date": "2026-12-08",
+            "type": "Residential",
+            "class": "Duplex",
+            "project": "",
+            "address_present": true,
+            "direct_record": false
+          },
+          {
+            "permit": "2026-05077",
+            "date": "2026-12-08",
+            "type": "Residential",
+            "class": "Duplex",
             "project": "",
             "address_present": true,
             "direct_record": false
@@ -188,60 +211,60 @@
       }
     },
     "Kansas City, MO": {
-      "unique_sites": 347,
+      "unique_sites": 334,
       "multiple_permit_sites": 6,
       "permits_on_multiple_permit_sites": 22,
       "inspection_evidence": {
-        "date_not_reported": 207,
-        "inspection_recorded": 156
+        "date_not_reported": 205,
+        "inspection_recorded": 145
       },
       "timeline_dates": {
-        "application_date": 363,
-        "last_inspection_date": 156,
+        "application_date": 350,
+        "last_inspection_date": 145,
         "expiration_date": 0,
         "finaled_date": 0,
         "warnings": 0
       },
-      "count": 363,
-      "earliest_issue": "2026-08-10",
+      "count": 350,
+      "earliest_issue": "2026-08-11",
       "latest_issue": "2026-12-07",
       "categories": {
-        "Single-family": 210,
-        "Commercial": 68,
-        "Addition": 51,
-        "Multifamily": 34
+        "Single-family": 202,
+        "Commercial": 67,
+        "Addition": 50,
+        "Multifamily": 31
       },
       "statuses": {
-        "Issued": 357,
-        "Open-Active": 5,
+        "Issued": 345,
+        "Open-Active": 4,
         "Issued - Subject To Conditions": 1
       },
       "link_kinds": {
-        "search": 363
+        "search": 350
       },
       "missing_address": 0,
-      "missing_valuation": 362,
+      "missing_valuation": 349,
       "zero_valuation": 0,
       "top_types": [
         {
           "permit_type": "CPPU - Building (Residential)",
           "work_class": "Single Family - New",
-          "count": 210
+          "count": 202
         },
         {
           "permit_type": "CPPU - Building (Commercial)",
           "work_class": "New",
-          "count": 68
+          "count": 67
         },
         {
           "permit_type": "CPPU - Building (Residential)",
           "work_class": "Single Family - Addition",
-          "count": 37
+          "count": 36
         },
         {
           "permit_type": "CPPU - Building (Residential)",
           "work_class": "Townhouse - New",
-          "count": 34
+          "count": 31
         },
         {
           "permit_type": "CPPU - Building (Commercial)",
@@ -257,15 +280,6 @@
       "samples_by_category": {
         "Single-family": [
           {
-            "permit": "CPBR-2026-02958",
-            "date": "2026-12-01",
-            "type": "CPPU - Building (Residential)",
-            "class": "Single Family - New",
-            "project": "",
-            "address_present": true,
-            "direct_record": false
-          },
-          {
             "permit": "CPBR-2026-02837",
             "date": "2026-12-03",
             "type": "CPPU - Building (Residential)",
@@ -276,6 +290,15 @@
           },
           {
             "permit": "CPBR-2026-02936",
+            "date": "2026-12-03",
+            "type": "CPPU - Building (Residential)",
+            "class": "Single Family - New",
+            "project": "",
+            "address_present": true,
+            "direct_record": false
+          },
+          {
+            "permit": "CPBR-2026-02948",
             "date": "2026-12-03",
             "type": "CPPU - Building (Residential)",
             "class": "Single Family - New",
@@ -376,43 +399,43 @@
       }
     },
     "Lee's Summit, MO": {
-      "unique_sites": 85,
+      "unique_sites": 86,
       "multiple_permit_sites": 0,
       "permits_on_multiple_permit_sites": 0,
       "inspection_evidence": {
-        "field_not_published": 85
+        "field_not_published": 86
       },
       "timeline_dates": {
         "application_date": 0,
         "last_inspection_date": 0,
-        "expiration_date": 84,
+        "expiration_date": 85,
         "finaled_date": 0,
         "warnings": 0
       },
-      "count": 85,
+      "count": 86,
       "earliest_issue": "2026-08-11",
-      "latest_issue": "2026-12-07",
+      "latest_issue": "2026-12-08",
       "categories": {
-        "Single-family": 74,
+        "Single-family": 75,
         "Commercial": 7,
         "Multifamily": 4
       },
       "statuses": {
-        "Issued": 83,
+        "Issued": 84,
         "Waiting for Resubmittal": 1,
         "Permit(s) Issued ": 1
       },
       "link_kinds": {
-        "search": 85
+        "search": 86
       },
       "missing_address": 0,
-      "missing_valuation": 85,
+      "missing_valuation": 86,
       "zero_valuation": 0,
       "top_types": [
         {
           "permit_type": "NEW SINGLE FAMILY",
           "work_class": "(empty)",
-          "count": 74
+          "count": 75
         },
         {
           "permit_type": "NEW COMMERCIAL",
@@ -442,8 +465,8 @@
             "direct_record": false
           },
           {
-            "permit": "PRRES20264936",
-            "date": "2026-11-09",
+            "permit": "PRRES20265701",
+            "date": "2026-12-08",
             "type": "NEW SINGLE FAMILY",
             "class": "",
             "project": "",
@@ -451,8 +474,8 @@
             "direct_record": false
           },
           {
-            "permit": "PRRES20264937",
-            "date": "2026-11-13",
+            "permit": "PRRES20264936",
+            "date": "2026-11-09",
             "type": "NEW SINGLE FAMILY",
             "class": "",
             "project": "",
@@ -524,11 +547,11 @@
       }
     },
     "Olathe, KS": {
-      "unique_sites": 157,
+      "unique_sites": 154,
       "multiple_permit_sites": 0,
       "permits_on_multiple_permit_sites": 0,
       "inspection_evidence": {
-        "field_not_published": 157
+        "field_not_published": 154
       },
       "timeline_dates": {
         "application_date": 0,
@@ -537,19 +560,19 @@
         "finaled_date": 0,
         "warnings": 0
       },
-      "count": 157,
-      "earliest_issue": "2026-08-10",
+      "count": 154,
+      "earliest_issue": "2026-08-11",
       "latest_issue": "2026-12-07",
       "categories": {
-        "Single-family": 139,
+        "Single-family": 136,
         "Multifamily": 9,
         "Commercial": 9
       },
       "statuses": {
-        "Issued": 157
+        "Issued": 154
       },
       "link_kinds": {
-        "search": 157
+        "search": 154
       },
       "missing_address": 0,
       "missing_valuation": 0,
@@ -558,7 +581,7 @@
         {
           "permit_type": "Building - Residential",
           "work_class": "Single Family",
-          "count": 139
+          "count": 136
         },
         {
           "permit_type": "Building - Commercial",
@@ -572,17 +595,17 @@
         },
         {
           "permit_type": "Building - Commercial",
-          "work_class": "New Warehouse / Industrial",
-          "count": 3
-        },
-        {
-          "permit_type": "Building - Commercial",
           "work_class": "New Commercial",
           "count": 3
         },
         {
           "permit_type": "Building - Commercial",
           "work_class": "Footing/Foundation",
+          "count": 3
+        },
+        {
+          "permit_type": "Building - Commercial",
+          "work_class": "New Warehouse / Industrial",
           "count": 3
         }
       ],
@@ -647,15 +670,6 @@
         ],
         "Commercial": [
           {
-            "permit": "BC26-0046",
-            "date": "2026-09-09",
-            "type": "Building - Commercial",
-            "class": "New Warehouse / Industrial",
-            "project": "NEW CONSTRUCTION - HEDGE INDUSTRIAL PARK NORTH - WAREHOUSE - SHELL",
-            "address_present": true,
-            "direct_record": false
-          },
-          {
             "permit": "BC26-0113",
             "date": "2026-09-29",
             "type": "Building - Commercial",
@@ -672,6 +686,15 @@
             "project": "NEW COMMERCIAL - BROGDEN PROPERTIES - OLYMPIC CAR WASH",
             "address_present": true,
             "direct_record": false
+          },
+          {
+            "permit": "BC26-0174",
+            "date": "2026-08-25",
+            "type": "Building - Commercial",
+            "class": "Footing/Foundation",
+            "project": "FOOTING & FOUNDATION ONLY - FAITH TECHNOLOGIES - MECHANICAL BUILDING 1",
+            "address_present": true,
+            "direct_record": false
           }
         ],
         "Addition": [],
@@ -680,34 +703,34 @@
       }
     },
     "Overland Park, KS": {
-      "unique_sites": 118,
+      "unique_sites": 121,
       "multiple_permit_sites": 0,
       "permits_on_multiple_permit_sites": 0,
       "inspection_evidence": {
-        "inspection_recorded": 92,
-        "date_not_reported": 26
+        "inspection_recorded": 93,
+        "date_not_reported": 28
       },
       "timeline_dates": {
-        "application_date": 118,
-        "last_inspection_date": 92,
-        "expiration_date": 118,
+        "application_date": 121,
+        "last_inspection_date": 93,
+        "expiration_date": 121,
         "finaled_date": 0,
-        "warnings": 1
+        "warnings": 0
       },
-      "count": 118,
+      "count": 121,
       "earliest_issue": "2026-08-11",
-      "latest_issue": "2026-12-04",
+      "latest_issue": "2026-12-08",
       "categories": {
-        "Single-family": 79,
-        "Addition": 30,
+        "Single-family": 81,
+        "Addition": 31,
         "Multifamily": 5,
         "Commercial": 4
       },
       "statuses": {
-        "Issued": 118
+        "Issued": 121
       },
       "link_kinds": {
-        "search": 118
+        "search": 121
       },
       "missing_address": 0,
       "missing_valuation": 0,
@@ -716,12 +739,12 @@
         {
           "permit_type": "Building (Residential)",
           "work_class": "New Single Family",
-          "count": 79
+          "count": 81
         },
         {
           "permit_type": "Building (Residential)",
           "work_class": "Addition",
-          "count": 22
+          "count": 23
         },
         {
           "permit_type": "Building (Residential)",
@@ -762,29 +785,29 @@
       "samples_by_category": {
         "Single-family": [
           {
-            "permit": "BLD-R-2026-02052",
-            "date": "2026-12-01",
-            "type": "Building (Residential)",
-            "class": "New Single Family",
-            "project": "SFR, Covered Porch and Finished Basement (2024 IRC)",
-            "address_present": true,
-            "direct_record": false
-          },
-          {
-            "permit": "BLD-R-2026-02159",
-            "date": "2026-12-01",
-            "type": "Building (Residential)",
-            "class": "New Single Family",
-            "project": "SFR, Covered Porch and Unf Basement (2018 IRC)",
-            "address_present": true,
-            "direct_record": false
-          },
-          {
             "permit": "BLD-R-2026-01884",
             "date": "2026-12-04",
             "type": "Building (Residential)",
             "class": "New Single Family",
             "project": "SFR, Covered Porch and Finished Basement (2018 IRC)",
+            "address_present": true,
+            "direct_record": false
+          },
+          {
+            "permit": "BLD-R-2026-01977",
+            "date": "2026-12-04",
+            "type": "Building (Residential)",
+            "class": "New Single Family",
+            "project": "SFR, Covered Porch and Finished Basement ( 2024 IRC)",
+            "address_present": true,
+            "direct_record": false
+          },
+          {
+            "permit": "BLD-R-2026-01494",
+            "date": "2026-12-08",
+            "type": "Building (Residential)",
+            "class": "New Single Family",
+            "project": "SFR, Covered Porch and Finished Basement (2024 IRC)",
             "address_present": true,
             "direct_record": false
           }

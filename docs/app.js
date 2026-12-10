@@ -9,6 +9,9 @@ const WORKFLOW_URL = "https://github.com/destrynielsen-maker/Kansas-Missouri-Cor
 const els = {};
 const fields = ["search","state","city","category","days","score","sort","activity","followup","viewmode"];
 let snapshot = null;
+let builderRows = [];
+function builderMatch(p){return builderRows.find(b=>b.id===p.id&&b.address===p.address&&b.issued===p.issued&&b.jurisdiction===p.jurisdiction);}
+function detailLink(p){return './detail.html?id='+encodeURIComponent(p.id);}
 let filtered = [];
 let filteredPermits = [];
 let siteRowsById = new Map();
@@ -165,7 +168,7 @@ function renderTable(rows){
   if (!rows.length){
     const tr=document.createElement("tr");
     const td=cell(tr,snapshot && snapshot.generated_at?"No permits match these filters. Try a larger date window or a different city.":"No verified data snapshot yet. Run the GitHub refresh workflow to populate this dashboard.","empty");
-    td.colSpan=13; tbody.appendChild(tr); text("row-limit","");return;
+    td.colSpan=14; tbody.appendChild(tr); text("row-limit","");return;
   }
   const display=rows.slice(0,300);
   const frag=document.createDocumentFragment();
@@ -178,7 +181,7 @@ function renderTable(rows){
     cell(tr,item.issued || "—");
     const idCell=cell(tr,"");
     const number=document.createElement("div");
-    number.className="permitno";number.textContent=item.permit_number || "—";
+    number.className="permitno";const detail=document.createElement("a");detail.href=detailLink(item);detail.textContent=item.permit_number||"—";number.appendChild(detail);
     idCell.appendChild(number);
     if(item.project){
       const project=document.createElement("div");
@@ -187,6 +190,7 @@ function renderTable(rows){
     }
     siteMatchCell(tr,item);
     cell(tr,item.address || "Address not published");
+    const b=builderMatch(item);const bc=cell(tr,b?b.builder:"Not verified");if(b){const note=document.createElement("small");note.className="activity-note";note.textContent=b.qualification;bc.appendChild(note);}
     cell(tr,item.jurisdiction || "—","city");
     const typecell=cell(tr,"");
     const pill=document.createElement("span");
@@ -236,7 +240,7 @@ function applyFilters(){
     if(followup && followupBand(daysSinceIssued(p.issued)).key!==followup)return false;
     const d=dateLocal(p.issued);
     if(!d || Math.floor((today-d)/86400000)>days) return false;
-    if(q && ![p.permit_number,p.address,p.jurisdiction,p.project,p.work_class,p.permit_type,p.county].some(function(x){return asString(x).toLowerCase().includes(q);}))return false;
+    if(q && ![p.permit_number,p.address,p.jurisdiction,p.project,p.work_class,p.permit_type,p.county,builderMatch(p)?.builder].some(function(x){return asString(x).toLowerCase().includes(q);}))return false;
     return true;
   });
   const order=el("sort").value;
@@ -272,7 +276,7 @@ function exportCsv(){
   if(!filtered.length)return;
   const columns=[
     ["Score","score"],["Issued","issued"],["State","state"],["Jurisdiction","jurisdiction"],["County","county"],
-    ["Permit number","permit_number"],["Site group ID","site_group_id"],["Site match evidence","site_group_basis"],
+    ["Permit number","permit_number"],["Readable permit detail","_detail"],["Builder / GC","_builder"],["Builder evidence","_builder_evidence"],["Site group ID","site_group_id"],["Site match evidence","site_group_basis"],
     ["Site permits - 120 day source","site_permit_count"],["Site permits in selected filters","_site_count"],
     ["Related permit numbers in selected filters","_site_numbers"],["Project","project"],["Address","address"],["Category","category"],
     ["Permit type","permit_type"],["Work class","work_class"],["Status","status"],["Valuation","valuation"],
@@ -282,7 +286,7 @@ function exportCsv(){
   const lines=[columns.map(function(x){return csvEsc(x[0]);}).join(",")];
   for(const r of filtered)lines.push(columns.map(function(x){
     const key=x[1], members=siteRowsById.get(siteKey(r))||[r];
-    const val=key==="_followup"?followupBand(daysSinceIssued(r.issued)).text
+    const val=key==="_detail"?new URL(detailLink(r),location.href).href:key==="_builder"?builderMatch(r)?.builder:key==="_builder_evidence"?builderMatch(r)?.evidence_url:key==="_followup"?followupBand(daysSinceIssued(r.issued)).text
       :key==="_site_count"?members.length
       :key==="_site_numbers"?members.map(function(p){return p.permit_number;}).join("; ")
       :key==="timeline_warnings"?(r.timeline_warnings||[]).join("; ")
@@ -342,6 +346,7 @@ async function load(){
     const data=await response.json();
     if(!data || !Array.isArray(data.permits) || !Array.isArray(data.sources))throw new Error("Invalid snapshot structure");
     snapshot=data;
+    builderRows=[];try{const br=await fetch('./data/builders.json',{cache:'no-store'});if(br.ok){const bd=await br.json();if(Array.isArray(bd.entries))builderRows=bd.entries;}}catch(e){}
     text("source-feed-count",data.generated_at?String(data.sources.length):"—");
     if(!data.generated_at){
       status.textContent="First validated ingestion has not run yet.";

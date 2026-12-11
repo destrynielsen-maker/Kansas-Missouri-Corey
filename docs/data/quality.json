@@ -1,31 +1,31 @@
 {
-  "source_snapshot": "2026-12-10T13:25:42+00:00",
-  "total_records": 725,
+  "source_snapshot": "2026-12-11T13:24:50+00:00",
+  "total_records": 716,
   "site_stats": {
-    "unique_sites": 709,
+    "unique_sites": 700,
     "multiple_permit_sites": 6,
     "permits_on_multiple_permit_sites": 22
   },
   "by_category": {
-    "Single-family": 493,
+    "Single-family": 489,
     "Commercial": 93,
-    "Addition": 87,
+    "Addition": 82,
     "Multifamily": 52
   },
   "by_state": {
-    "MO": 458,
-    "KS": 267
+    "MO": 453,
+    "KS": 263
   },
   "direct_record_count": 0,
-  "public_search_count": 725,
+  "public_search_count": 716,
   "issues_to_review": [],
   "jurisdictions": {
     "Independence, MO": {
-      "unique_sites": 31,
+      "unique_sites": 30,
       "multiple_permit_sites": 0,
       "permits_on_multiple_permit_sites": 0,
       "inspection_evidence": {
-        "field_not_published": 31
+        "field_not_published": 30
       },
       "timeline_dates": {
         "application_date": 0,
@@ -34,20 +34,20 @@
         "finaled_date": 0,
         "warnings": 0
       },
-      "count": 31,
-      "earliest_issue": "2026-08-12",
+      "count": 30,
+      "earliest_issue": "2026-08-13",
       "latest_issue": "2026-12-08",
       "categories": {
         "Single-family": 13,
-        "Addition": 9,
+        "Addition": 8,
         "Commercial": 6,
         "Multifamily": 3
       },
       "statuses": {
-        "Status not published": 31
+        "Status not published": 30
       },
       "link_kinds": {
-        "search": 31
+        "search": 30
       },
       "missing_address": 0,
       "missing_valuation": 0,
@@ -61,7 +61,7 @@
         {
           "permit_type": "Residential",
           "work_class": "Addition",
-          "count": 7
+          "count": 6
         },
         {
           "permit_type": "Commercial",
@@ -211,45 +211,45 @@
       }
     },
     "Kansas City, MO": {
-      "unique_sites": 326,
+      "unique_sites": 321,
       "multiple_permit_sites": 6,
       "permits_on_multiple_permit_sites": 22,
       "inspection_evidence": {
-        "date_not_reported": 204,
-        "inspection_recorded": 138
+        "date_not_reported": 203,
+        "inspection_recorded": 134
       },
       "timeline_dates": {
-        "application_date": 342,
-        "last_inspection_date": 138,
+        "application_date": 337,
+        "last_inspection_date": 134,
         "expiration_date": 0,
         "finaled_date": 0,
         "warnings": 0
       },
-      "count": 342,
-      "earliest_issue": "2026-08-12",
+      "count": 337,
+      "earliest_issue": "2026-08-13",
       "latest_issue": "2026-12-07",
       "categories": {
-        "Single-family": 196,
+        "Single-family": 194,
         "Commercial": 67,
-        "Addition": 48,
+        "Addition": 45,
         "Multifamily": 31
       },
       "statuses": {
-        "Issued": 337,
-        "Open-Active": 4,
+        "Issued": 333,
+        "Open-Active": 3,
         "Issued - Subject To Conditions": 1
       },
       "link_kinds": {
-        "search": 342
+        "search": 337
       },
       "missing_address": 0,
-      "missing_valuation": 341,
+      "missing_valuation": 336,
       "zero_valuation": 0,
       "top_types": [
         {
           "permit_type": "CPPU - Building (Residential)",
           "work_class": "Single Family - New",
-          "count": 196
+          "count": 194
         },
         {
           "permit_type": "CPPU - Building (Commercial)",
@@ -259,7 +259,7 @@
         {
           "permit_type": "CPPU - Building (Residential)",
           "work_class": "Single Family - Addition",
-          "count": 35
+          "count": 32
         },
         {
           "permit_type": "CPPU - Building (Residential)",
@@ -280,8 +280,8 @@
       "samples_by_category": {
         "Single-family": [
           {
-            "permit": "CPBR-2026-02837",
-            "date": "2026-12-03",
+            "permit": "CPBR-2026-02988",
+            "date": "2026-12-06",
             "type": "CPPU - Building (Residential)",
             "class": "Single Family - New",
             "project": "",
@@ -289,8 +289,8 @@
             "direct_record": false
           },
           {
-            "permit": "CPBR-2026-02936",
-            "date": "2026-12-03",
+            "permit": "CPBR-2026-02976",
+            "date": "2026-12-07",
             "type": "CPPU - Building (Residential)",
             "class": "Single Family - New",
             "project": "",
@@ -298,8 +298,8 @@
             "direct_record": false
           },
           {
-            "permit": "CPBR-2026-02948",
-            "date": "2026-12-03",
+            "permit": "CPBR-2026-02998",
+            "date": "2026-12-07",
             "type": "CPPU - Building (Residential)",
             "class": "Single Family - New",
             "project": "",
@@ -309,24 +309,6 @@
         ],
         "Multifamily": [
           {
-            "permit": "CPBR-2026-02789",
-            "date": "2026-11-10",
-            "type": "CPPU - Building (Residential)",
-            "class": "Townhouse - New",
-            "project": "Bristol North Townhouse 8 unit",
-            "address_present": true,
-            "direct_record": false
-          },
-          {
-            "permit": "CPBR-2026-02790",
-            "date": "2026-11-10",
-            "type": "CPPU - Building (Residential)",
-            "class": "Townhouse - New",
-            "project": "Bristol North Townhouse 8 unit",
-            "address_present": true,
-            "direct_record": false
-          },
-          {
             "permit": "CPBR-2026-02838",
             "date": "2026-11-20",
             "type": "CPPU - Building (Residential)",
@@ -334,33 +316,51 @@
             "project": "Bristol North Townhouse 4 Unit",
             "address_present": true,
             "direct_record": false
+          },
+          {
+            "permit": "CPBR-2026-02300",
+            "date": "2026-09-16",
+            "type": "CPPU - Building (Residential)",
+            "class": "Townhouse - New",
+            "project": "Monarch Townhouse 4 Unit Slab Master Plan",
+            "address_present": true,
+            "direct_record": false
+          },
+          {
+            "permit": "CPBR-2026-02337",
+            "date": "2026-09-23",
+            "type": "CPPU - Building (Residential)",
+            "class": "Townhouse - New",
+            "project": "Monarch Townhouse 4 Unit Slab Master Plan",
+            "address_present": true,
+            "direct_record": false
           }
         ],
         "Commercial": [
           {
-            "permit": "CPBC-2026-01230",
-            "date": "2026-12-03",
+            "permit": "CPBC-2026-01142",
+            "date": "2026-11-11",
             "type": "CPPU - Building (Commercial)",
             "class": "New",
-            "project": "Five Four Restaurant & Drafthouse Building",
+            "project": "Promise Place",
             "address_present": true,
             "direct_record": false
           },
           {
-            "permit": "CPBC-2026-01242",
-            "date": "2026-12-03",
+            "permit": "CPBC-2026-01143",
+            "date": "2026-11-11",
             "type": "CPPU - Building (Commercial)",
             "class": "New",
-            "project": "Adrian Steel New Building",
+            "project": "Promise Place",
             "address_present": true,
             "direct_record": false
           },
           {
-            "permit": "CPBC-2026-01017",
-            "date": "2026-11-10",
+            "permit": "CPBC-2026-01144",
+            "date": "2026-11-11",
             "type": "CPPU - Building (Commercial)",
             "class": "New",
-            "project": "Wayne Ave Apartments",
+            "project": "Promise Place",
             "address_present": true,
             "direct_record": false
           }
@@ -399,43 +399,43 @@
       }
     },
     "Lee's Summit, MO": {
-      "unique_sites": 85,
+      "unique_sites": 86,
       "multiple_permit_sites": 0,
       "permits_on_multiple_permit_sites": 0,
       "inspection_evidence": {
-        "field_not_published": 85
+        "field_not_published": 86
       },
       "timeline_dates": {
         "application_date": 0,
         "last_inspection_date": 0,
-        "expiration_date": 84,
+        "expiration_date": 85,
         "finaled_date": 0,
         "warnings": 0
       },
-      "count": 85,
+      "count": 86,
       "earliest_issue": "2026-08-13",
-      "latest_issue": "2026-12-09",
+      "latest_issue": "2026-12-10",
       "categories": {
-        "Single-family": 74,
+        "Single-family": 75,
         "Commercial": 7,
         "Multifamily": 4
       },
       "statuses": {
-        "Issued": 83,
+        "Issued": 84,
         "Waiting for Resubmittal": 1,
         "Permit(s) Issued ": 1
       },
       "link_kinds": {
-        "search": 85
+        "search": 86
       },
       "missing_address": 0,
-      "missing_valuation": 85,
+      "missing_valuation": 86,
       "zero_valuation": 0,
       "top_types": [
         {
           "permit_type": "NEW SINGLE FAMILY",
           "work_class": "(empty)",
-          "count": 74
+          "count": 75
         },
         {
           "permit_type": "NEW COMMERCIAL",
@@ -474,8 +474,8 @@
             "direct_record": false
           },
           {
-            "permit": "PRRES20264937",
-            "date": "2026-11-13",
+            "permit": "PRRES20265557",
+            "date": "2026-12-10",
             "type": "NEW SINGLE FAMILY",
             "class": "",
             "project": "",
@@ -547,11 +547,11 @@
       }
     },
     "Olathe, KS": {
-      "unique_sites": 146,
+      "unique_sites": 143,
       "multiple_permit_sites": 0,
       "permits_on_multiple_permit_sites": 0,
       "inspection_evidence": {
-        "field_not_published": 146
+        "field_not_published": 143
       },
       "timeline_dates": {
         "application_date": 0,
@@ -560,19 +560,19 @@
         "finaled_date": 0,
         "warnings": 0
       },
-      "count": 146,
-      "earliest_issue": "2026-08-12",
+      "count": 143,
+      "earliest_issue": "2026-08-14",
       "latest_issue": "2026-12-09",
       "categories": {
-        "Single-family": 128,
+        "Single-family": 125,
         "Multifamily": 9,
         "Commercial": 9
       },
       "statuses": {
-        "Issued": 146
+        "Issued": 143
       },
       "link_kinds": {
-        "search": 146
+        "search": 143
       },
       "missing_address": 0,
       "missing_valuation": 0,
@@ -581,7 +581,7 @@
         {
           "permit_type": "Building - Residential",
           "work_class": "Single Family",
-          "count": 128
+          "count": 125
         },
         {
           "permit_type": "Building - Commercial",
@@ -630,8 +630,8 @@
             "direct_record": false
           },
           {
-            "permit": "BR26-1494",
-            "date": "2026-12-03",
+            "permit": "BR26-1448",
+            "date": "2026-12-07",
             "type": "Building - Residential",
             "class": "Single Family",
             "project": "SFR",
@@ -703,34 +703,34 @@
       }
     },
     "Overland Park, KS": {
-      "unique_sites": 121,
+      "unique_sites": 120,
       "multiple_permit_sites": 0,
       "permits_on_multiple_permit_sites": 0,
       "inspection_evidence": {
-        "inspection_recorded": 91,
+        "inspection_recorded": 90,
         "date_not_reported": 30
       },
       "timeline_dates": {
-        "application_date": 121,
-        "last_inspection_date": 91,
-        "expiration_date": 121,
+        "application_date": 120,
+        "last_inspection_date": 90,
+        "expiration_date": 120,
         "finaled_date": 0,
         "warnings": 0
       },
-      "count": 121,
-      "earliest_issue": "2026-08-12",
-      "latest_issue": "2026-12-09",
+      "count": 120,
+      "earliest_issue": "2026-08-13",
+      "latest_issue": "2026-12-10",
       "categories": {
         "Single-family": 82,
-        "Addition": 30,
+        "Addition": 29,
         "Multifamily": 5,
         "Commercial": 4
       },
       "statuses": {
-        "Issued": 121
+        "Issued": 120
       },
       "link_kinds": {
-        "search": 121
+        "search": 120
       },
       "missing_address": 0,
       "missing_valuation": 0,
@@ -749,7 +749,7 @@
         {
           "permit_type": "Building (Residential)",
           "work_class": "Addition + Remodel",
-          "count": 6
+          "count": 5
         },
         {
           "permit_type": "Building (Residential)",
@@ -872,20 +872,20 @@
         ],
         "Addition": [
           {
-            "permit": "BLD-C-2026-00258",
-            "date": "2026-11-10",
-            "type": "Building (Commercial)",
-            "class": "Addition + Remodel",
-            "project": "Jewish Community Center-Aquatic Expansion (2018)",
-            "address_present": true,
-            "direct_record": false
-          },
-          {
             "permit": "BLD-C-2026-00017",
             "date": "2026-11-02",
             "type": "Building (Commercial)",
             "class": "Addition + Remodel",
             "project": "Children's Mercy-5-Story MOB Addition (Shell), Lobby Expansion, and Parking Deck (2018 IBC)",
+            "address_present": true,
+            "direct_record": false
+          },
+          {
+            "permit": "BLD-C-2026-00258",
+            "date": "2026-11-10",
+            "type": "Building (Commercial)",
+            "class": "Addition + Remodel",
+            "project": "Jewish Community Center-Aquatic Expansion (2018)",
             "address_present": true,
             "direct_record": false
           },

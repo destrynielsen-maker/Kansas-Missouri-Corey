@@ -398,34 +398,55 @@ function renderCoverage(data, monitor=null){
     box.appendChild(links);panel.appendChild(box);
   }
 }
-async function load(){
+const snapshotTime = new Intl.DateTimeFormat("en-US",{
+  timeZone:"America/Denver",month:"short",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit",timeZoneName:"short"
+});
+
+async function loadPermitSnapshot(){
   const status=el("snapshot-status");
+  const previous=snapshot;
   status.textContent="Loading official source snapshot…";
   try{
     const response=await fetch(DATA_URL+"?v="+Date.now(),{cache:"no-store"});
     if(!response.ok)throw new Error("Snapshot HTTP "+response.status);
     const data=await response.json();
-    if(!data || !Array.isArray(data.permits) || !Array.isArray(data.sources))throw new Error("Invalid snapshot structure");
-    snapshot=data;
-    text("source-feed-count",data.generated_at?String(data.sources.length):"—");
-    if(!data.generated_at){
-      status.textContent="First validated ingestion has not run yet.";
-      for(const id of ["metric-total","metric-sites","metric-homes","metric-multis","metric-priority","metric-inspections"])text(id,"—");
-      el("export").disabled=true;
-    }else{
-      const age=(Date.now()-new Date(data.generated_at).getTime())/3600000;
-      const when=new Intl.DateTimeFormat("en-US",{timeZone:"America/Denver",month:"short",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit",timeZoneName:"short"}).format(new Date(data.generated_at));
-      status.textContent="Snapshot "+when+(age>48?" • STALE — refresh needed":" • Ready");
+    if(!data || !Array.isArray(data.permits) || !Array.isArray(data.sources) ||
+      !Number.isFinite(Date.parse(data.generated_at)) || data.permits.some(row=>!row || typeof row.id!=="string")){
+      throw new Error("Invalid snapshot structure");
     }
+    snapshot=data;
+    text("source-feed-count",String(data.sources.length));
+    const age=(Date.now()-new Date(data.generated_at).getTime())/3600000;
+    const when=snapshotTime.format(new Date(data.generated_at));
+    status.textContent="Snapshot "+when+(age>48?" • STALE — refresh needed":" • Ready");
     setGeographyOptions();
     applyFilters();
   }catch(err){
-    snapshot=null;filtered=[];filteredPermits=[];siteRowsById=new Map();text("source-feed-count","—");status.textContent="Snapshot unavailable — no live results claimed.";
-    text("resultcount","Unable to load published snapshot; check GitHub Actions.");
-    for(const id of ["metric-total","metric-sites","metric-homes","metric-multis","metric-priority","metric-inspections"])text(id,"—");
-    renderTable([]);el("export").disabled=true;
-    toast("Could not load agency-data snapshot.");
+    snapshot=previous;
+    if(previous){
+      status.textContent="Reload failed. Showing snapshot from "+snapshotTime.format(new Date(previous.generated_at))+".";
+      toast("Could not reload the published snapshot.");
+      return;
+    }
+    filtered=[];
+    filteredPermits=[];
+    siteRowsById=new Map();
+    for(const id of ["source-feed-count","published-inventory","metric-total","metric-sites","metric-homes",
+      "metric-multis","metric-commercial","metric-other","metric-priority","metric-inspections","metric-valuation"]){
+      text(id,"—");
+    }
+    el("metric-other-card").hidden=true;
+    text("metric-valuation-coverage","Reported valuation unavailable.");
+    text("active-filters","");
+    status.textContent="Published snapshot unavailable.";
+    text("resultcount","Permit results are unavailable until the published snapshot loads.");
+    renderTable([]);
+    el("export").disabled=true;
+    toast("Could not load the published snapshot.");
   }
+}
+
+async function loadCoverage(){
   try{
     const response=await fetch(COVERAGE_URL,{cache:"no-store"});
     if(!response.ok)throw new Error("Coverage registry unavailable");
@@ -438,6 +459,18 @@ async function load(){
     renderCoverage(info,monitor);
   }catch(err){
     text("coverage-grid","Source registry could not be loaded.");
+  }
+}
+
+async function load(){
+  const reload=el("reload");
+  if(reload.disabled)return;
+  reload.disabled=true;
+  try{
+    await loadPermitSnapshot();
+    await loadCoverage();
+  }finally{
+    reload.disabled=false;
   }
 }
 

@@ -38,7 +38,8 @@ function dateLocal(iso){
   const p=iso.split("-").map(Number);
   return new Date(p[0],p[1]-1,p[2]);
 }
-function money(n){ return typeof n === "number" && Number.isFinite(n) ? "$" + Math.round(n).toLocaleString("en-US") : "—"; }
+const valuationCurrency = new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"});
+function money(n){ return typeof n === "number" && Number.isFinite(n) ? valuationCurrency.format(n) : "Not reported"; }
 function toast(message){
   const t=el("toast"); t.textContent=message; t.style.display="block";
   clearTimeout(toast.timer); toast.timer=setTimeout(function(){t.style.display="none";},3200);
@@ -191,11 +192,15 @@ function renderTable(rows){
     const td=cell(tr,snapshot && snapshot.generated_at?"No permits match these filters. Try a larger date window or a different city.":"No verified data snapshot yet. Run the GitHub refresh workflow to populate this dashboard.","empty");
     td.colSpan=13; tbody.appendChild(tr);return;
   }
+  const headings=Array.from(el("permit-table").tHead.rows[0].cells,heading=>heading.textContent);
+  const showScores=el("viewmode").value==="site";
   const display=rows.slice(page.start,page.end);
   const frag=document.createDocumentFragment();
   for (const item of display){
     const tr=document.createElement("tr");
+    tr.dataset.permitId=item.id;
     const score=cell(tr,"");
+    score.hidden=!showScores;
     const mark=document.createElement("span");
     mark.className="score " + (item.score>=75?"high":item.score>=50?"mid":"");
     mark.textContent=asString(item.score);score.appendChild(mark);
@@ -230,6 +235,13 @@ function renderTable(rows){
     followupCell(tr,item);
     linkCell(tr,item.permit_url,item.link_kind==="record"?"View permit ↗":"Search permit ↗",item.link_kind,item.permit_number);
     linkCell(tr,item.source_url,item.source_url_scope==="dataset"?"Raw dataset ↗":"Raw source ↗","source");
+    Array.from(tr.cells).forEach(function(td,index){
+      td.dataset.label=headings[index];
+      const content=document.createElement("div");
+      content.className="cell-content";
+      content.append(...td.childNodes);
+      td.appendChild(content);
+    });
     frag.appendChild(tr);
   }
   tbody.appendChild(frag);
@@ -240,8 +252,40 @@ function setGeographyOptions(){
 }
 function showAllPublishedPermits(){
   for(const id of ["search","state","category","activity","followup"])el(id).value="";
-  el("days").value="0";el("score").value="0";el("sort").value="score";el("viewmode").value="permit";
+  el("days").value="0";el("score").value="0";el("sort").value="newest";el("viewmode").value="permit";
+  el("advanced-filters").open=false;
   geography.clear();setGeographyOptions();applyFilters();
+}
+function renderMatchingSummary(siteView,days,score){
+  const count=filtered.length;
+  const families=filtered.filter(row=>row.category==="Single-family").length;
+  const multifamily=filtered.filter(row=>row.category==="Multifamily").length;
+  const commercial=filtered.filter(row=>row.category==="Commercial").length;
+  const other=count-families-multifamily-commercial;
+  const additions=filtered.filter(row=>row.category==="Addition").length;
+  const reported=filtered.filter(row=>typeof row.valuation==="number"&&Number.isFinite(row.valuation));
+  const valuation=reported.reduce((total,row)=>total+row.valuation,0);
+  text("published-inventory",snapshot.permits.length.toLocaleString());
+  text("matching-label",siteView?"Matching sites":"Matching permits");
+  text("metric-total",count.toLocaleString());
+  text("metric-homes",families.toLocaleString());
+  text("metric-multis",multifamily.toLocaleString());
+  text("metric-commercial",commercial.toLocaleString());
+  el("metric-other-card").hidden=other===0;
+  text("metric-other-label",other===additions?"Additions":"Other types");
+  text("metric-other",other.toLocaleString());
+  text("valuation-label",siteView?"Representative permit valuation":"Reported permit valuation");
+  text("metric-valuation",reported.length?money(valuation):"—");
+  text("metric-valuation-coverage","Value reported for "+reported.length.toLocaleString()+" of "+count.toLocaleString()+" records");
+  text("metric-sites",siteRowsById.size.toLocaleString());
+  text("metric-priority",filtered.filter(row=>row.score>=75).length.toLocaleString());
+  text("metric-inspections",filtered.filter(row=>evidenceKind(row)==="inspection_recorded").length.toLocaleString());
+  text("results-heading",siteView?"Sales opportunities":"Building permits");
+  el("site-basis").hidden=!siteView;
+  text("active-filters",(days?"Last "+days+" days":"All published issuance dates")+
+    (score?" · Minimum score "+score+"+":""));
+  const records=filteredPermits.length.toLocaleString()+" matching permits";
+  text("resultcount",siteView?count.toLocaleString()+" matching sites · "+records:records);
 }
 function applyFilters(){
   pageNumber=1;
@@ -252,7 +296,8 @@ function applyFilters(){
   const state=el("state").value;
   const cat=el("category").value;
   const days=Number(el("days").value);
-  const score=Number(el("score").value);
+  const siteView=el("viewmode").value==="site";
+  const score=siteView?Number(el("score").value):0;
   const activity=el("activity").value;
   const followup=el("followup").value;
   const today=new Date();today.setHours(0,0,0,0);
@@ -277,19 +322,12 @@ function applyFilters(){
     return b.score-a.score||asString(b.issued).localeCompare(asString(a.issued));
   });
   siteRowsById=groupSiteRows(filteredPermits);
-  filtered=(el("viewmode").value==="site")
-    ? Array.from(siteRowsById.values()).map(function(group){return group[0];})
-    : filteredPermits.slice();
-  const viewName=el("viewmode").value==="site"?"site opportunities":"permit records";
-  text("resultcount","Published: "+snapshot.permits.length.toLocaleString()+" permit records • Matching: "+
-       filteredPermits.length.toLocaleString()+" permits / "+filtered.length.toLocaleString()+" "+viewName+" • "+(days>0?days+"-day view":"all dates"));
-  text("metric-total",filteredPermits.length.toLocaleString());
-  text("metric-sites",siteRowsById.size.toLocaleString());
-  text("metric-total-sub","Official permit records after filters");
-  text("metric-homes",filteredPermits.filter(function(x){return x.category==="Single-family";}).length.toLocaleString());
-  text("metric-multis",filteredPermits.filter(function(x){return x.category==="Multifamily";}).length.toLocaleString());
-  text("metric-priority",filteredPermits.filter(function(x){return x.score>=75;}).length.toLocaleString());
-  text("metric-inspections",filteredPermits.filter(function(x){return evidenceKind(x)==="inspection_recorded";}).length.toLocaleString());
+  filtered=siteView?Array.from(siteRowsById.values(),group=>group[0]):filteredPermits.slice();
+  el("site-score-heading").hidden=!siteView;
+  el("score-control").hidden=!siteView;
+  el("score-sort").hidden=!siteView;
+  el("score-sort").disabled=!siteView;
+  renderMatchingSummary(siteView,days,score);
   renderTable(filtered);el("export").disabled=!filtered.length;
 }
 function csvEsc(v){
@@ -325,6 +363,7 @@ function exportCsv(){
 }
 function renderCoverage(data, monitor=null){
   const panel=el("coverage-grid");panel.replaceChildren();
+  text("source-monitor-status","The public GIS review is unavailable.");
   const statuses=new Map((snapshot?.sources||[]).map(function(s){return [s.key,s];}));
   for(const source of data.sources||[]){
     const box=document.createElement("article");box.className="coverage-card";
@@ -340,8 +379,6 @@ function renderCoverage(data, monitor=null){
     desc.textContent=live ? (live.count+" recent records • latest issue "+(live.latest_issue||"unknown")) : source.note;
     box.appendChild(desc);
     if(source.key==="kck" && monitor && monitor.jurisdiction==="Kansas City, KS / Wyandotte County"){
-      const m=document.createElement("p");
-      m.className="activity-note";
       const count=monitor.catalogs&&Array.isArray(monitor.catalogs)
         ? monitor.catalogs.reduce(function(n,c){return n+(Number.isInteger(c.services_checked)?c.services_checked:0);},0):0;
       const stamp=typeof monitor.checked_at_utc==="string"?monitor.checked_at_utc.slice(0,10):"unknown";
@@ -350,8 +387,7 @@ function renderCoverage(data, monitor=null){
         : monitor.source_status==="candidate_service_names_require_validation"
         ? "Possible GIS permit service requires validation"
         : "Public GIS review incomplete";
-      m.textContent="GIS check "+stamp+": "+label+" ("+count+" services examined). Not an exhaustive search.";
-      box.appendChild(m);
+      text("source-monitor-status","GIS check "+stamp+": "+label+" ("+count+" services examined). Additional catalogs may exist.");
     }
     const links=document.createElement("div");links.className="coverage-links";
     for(const item of [["Official data",source.source_url],["Public search",source.portal_url],["Monthly reports",source.reports_url]]){
@@ -378,7 +414,7 @@ async function load(){
       el("export").disabled=true;
     }else{
       const age=(Date.now()-new Date(data.generated_at).getTime())/3600000;
-      const when=new Date(data.generated_at).toLocaleString("en-US",{dateStyle:"medium",timeStyle:"short"});
+      const when=new Intl.DateTimeFormat("en-US",{timeZone:"America/Denver",month:"short",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit",timeZoneName:"short"}).format(new Date(data.generated_at));
       status.textContent="Snapshot "+when+(age>48?" • STALE — refresh needed":" • Ready");
     }
     setGeographyOptions();
@@ -527,6 +563,11 @@ document.addEventListener("DOMContentLoaded",function(){
   for(const id of fields){
     el(id).addEventListener(id==="search"?"input":"change",function(){
       if(id==="state")setGeographyOptions();
+      if(id==="viewmode"){
+        const siteView=el("viewmode").value==="site";
+        el("score").value="0";
+        el("sort").value=siteView?"score":"newest";
+      }
       applyFilters();
     });
   }
@@ -540,6 +581,12 @@ document.addEventListener("DOMContentLoaded",function(){
     el(id).addEventListener(id==="lenexa-search"?"input":"change",renderLenexaPlanning);
   }
   el("export-lenexa").addEventListener("click",exportLenexaPlanning);
+  function openBookmarkedPanel(){
+    const id=location.hash.slice(1);
+    if(["coverage","source-monitor","about-timing"].includes(id))el(id).open=true;
+  }
+  window.addEventListener("hashchange",openBookmarkedPanel);
+  openBookmarkedPanel();
   load();
   loadLenexaPlanning();
 });

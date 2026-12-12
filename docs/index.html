@@ -7,64 +7,63 @@
   <title>Kansas–Missouri Construction Intelligence | Kansas City Metro</title>
   <link rel="stylesheet" href="./styles.css">
   <link rel="stylesheet" href="./permit-geography-v1.css">
+  <link rel="stylesheet" href="./dashboard-layout-v1.css">
+  <script src="./permit-appearance-v1.js"></script>
   <script defer src="./permit-geography-v1.js"></script>
   <script defer src="./record-view.js"></script>
   <script defer src="./app.js"></script>
 </head>
-<body>
-  <header class="topbar">
-    <a class="brand" href="./index.html" aria-label="Construction Intelligence Home"><span class="logo">KM</span><span>Kansas–Missouri <b>Construction Intelligence</b></span></a>
-    <div class="toplinks"><a href="#coverage">Sources</a><a href="https://github.com/destrynielsen-maker/Kansas-Missouri-Corey/actions/workflows/refresh.yml" target="_blank" rel="noopener">Open run controls ↗</a></div>
+<body class="dashboard-standard">
+  <header class="dashboard-heading">
+    <div>
+      <h1>Kansas–Missouri Construction Intelligence</h1>
+      <p>Kansas City metro · <span id="snapshot-status" role="status">Loading published snapshot…</span></p>
+    </div>
+    <label class="appearance-control" for="appearance">Appearance
+      <select id="appearance"><option value="light">Soft Light</option><option value="dark">Slate Dark</option><option value="system">Use System</option></select>
+    </label>
   </header>
   <main class="shell">
-    <section class="hero">
-      <div>
-        <div class="eyebrow"><span class="dot"></span> PUBLIC PERMIT INTELLIGENCE • KANSAS CITY METRO</div>
-        <h1>Know where the next<br><em>build is happening.</em></h1>
-        <p>Construction leads from official city permit records. Prioritized for new homes, multifamily developments, commercial construction and additions across Missouri and Kansas.</p>
-        <div class="heroactions">
-          <a class="primarylink" href="#leads">Explore construction leads ↓</a>
-          <span class="muted" id="snapshot-status" role="status">Checking latest data snapshot…</span>
-        </div>
+    <section class="panel filter-panel" id="leads" aria-label="Filter metro permits">
+      <div class="dashboard-toolbar">
+        <label for="viewmode">View <select id="viewmode"><option value="permit" selected>Building permits</option><option value="site">Sales opportunities</option></select></label>
+        <button id="export" class="darkbtn" type="button" aria-label="Export filtered CSV" disabled>Export CSV</button>
+        <button id="show-all-permits" class="subtle" type="button" aria-label="Reset filters">Reset</button>
+        <a class="planning-shortcut" href="#lenexa-planning">Lenexa planning</a>
       </div>
-      <div class="hero-card" aria-label="Service coverage">
-        <div class="section-kicker">COVERAGE • FIRST RELEASE</div>
-        <strong id="source-feed-count">—</strong><span>municipal feeds in verified snapshot</span>
-        <div class="state-badges"><span>MISSOURI</span><span>KANSAS</span></div>
-        <p>More jurisdictions are tracked in the source registry below.</p>
-      </div>
-    </section>
-
-    <section class="metrics" aria-label="Snapshot overview">
-      <div class="metric"><span>Permit records in filter</span><strong id="metric-total">—</strong><small id="metric-total-sub">Awaiting refresh</small></div>
-      <div class="metric"><span>Distinct site addresses</span><strong id="metric-sites">—</strong><small>Same-address groups; not confirmed projects</small></div>
-      <div class="metric"><span>Single-family builds</span><strong id="metric-homes">—</strong><small>New-home opportunities</small></div>
-      <div class="metric"><span>Multifamily projects</span><strong id="metric-multis">—</strong><small>Attached / apartment permits</small></div>
-      <div class="metric"><span>High-priority leads</span><strong id="metric-priority">—</strong><small>Opportunity score 75+</small></div>
-      <div class="metric"><span>Inspection dates reported</span><strong id="metric-inspections">—</strong><small>Inspection evidence; not a verified start</small></div>
-    </section>
-
-    <section class="panel" id="leads">
-      <div class="panelhead">
-        <div><div class="section-kicker">CONSTRUCTION LEADS</div><h2>Permit explorer</h2><p>Permit numbers open the available official evidence. Use View full details for the complete published record and related permits.</p></div>
-        <div class="buttons"><button id="show-all-permits" class="subtle" type="button">Show all published permits</button><button id="reload" class="subtle" type="button">↻ Reload snapshot</button><button id="export" class="darkbtn" type="button" disabled>Export filtered CSV ↓</button></div>
-      </div>
-      <div class="filterbar">
-        <label class="search-field">Search <input type="search" id="search" placeholder="Address, permit number, project, city…" autocomplete="off"></label>
-        <label>Results view <select id="viewmode"><option value="site" selected>Site opportunities</option><option value="permit">Individual permits</option></select></label>
+      <div class="filterbar metro-filters">
+        <label class="search-field">Search <input type="search" id="search" placeholder="Address, permit number, project, city" autocomplete="off"></label>
         <label>State <select id="state"><option value="">Both states</option><option value="MO">Missouri</option><option value="KS">Kansas</option></select></label>
         <div id="county-filter"></div>
         <div id="city-filter"></div>
         <label>Type <select id="category"><option value="">All building types</option><option>Single-family</option><option>Multifamily</option><option>Commercial</option><option>Addition</option><option>Remodel</option><option>Other</option></select></label>
-        <label>Issued <select id="days"><option value="0">All dates</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="90" selected>Last 90 days</option><option value="120">Last 120 days</option></select></label>
-        <label>Score <select id="score"><option value="0">Any score</option><option value="50">50+</option><option value="75">75+</option><option value="90">90+</option></select></label>
-        <label>Official activity <select id="activity"><option value="">Any evidence</option><option value="inspection_recorded">Inspection date on file</option><option value="date_not_reported">No inspection date</option><option value="field_not_published">Agency doesn't publish</option></select></label>
-        <label>Follow-up <select id="followup"><option value="">Any age</option><option value="0-7">New (0–7 days)</option><option value="8-30">Recent (8–30 days)</option><option value="31-90">Established (31–90 days)</option><option value="91+">Older (91+ days)</option></select></label>
-        <label>Sort <select id="sort"><option value="score">Highest opportunity</option><option value="newest">Newest issued</option><option value="value">Highest valuation</option><option value="activity">Latest official activity</option><option value="followup">Newest follow-up opportunities</option></select></label>
+        <label>Issued <select id="days"><option value="0">All dates</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option><option value="120">Last 120 days</option></select></label>
+        <label>Sort <select id="sort"><option value="newest">Newest issued</option><option value="value">Highest valuation</option><option value="activity">Latest official activity</option><option value="followup">Newest follow-up opportunities</option><option id="score-sort" value="score" hidden disabled>Highest opportunity</option></select></label>
       </div>
-      <div class="resultbar"><span id="resultcount" aria-live="polite">Waiting for an official data snapshot.</span><span>Construction starts are unverified; follow-up timing is based on days since permit issuance.</span></div>
+      <details id="advanced-filters" class="advanced-filters">
+        <summary>Advanced filters</summary>
+        <div class="filterbar advanced-controls">
+          <label id="score-control" hidden>Minimum score <select id="score"><option value="0">Any score</option><option value="50">50+</option><option value="75">75+</option><option value="90">90+</option></select></label>
+          <label>Official activity <select id="activity"><option value="">Any evidence</option><option value="inspection_recorded">Inspection date on file</option><option value="date_not_reported">No inspection date</option><option value="field_not_published">Agency doesn't publish</option></select></label>
+          <label>Follow-up <select id="followup"><option value="">Any age</option><option value="0-7">New (0–7 days)</option><option value="8-30">Recent (8–30 days)</option><option value="31-90">Established (31–90 days)</option><option value="91+">Older (91+ days)</option></select></label>
+        </div>
+      </details>
+      <p class="inventory-text">Published permit records in the Kansas City metro <strong id="published-inventory">—</strong></p>
+      <div class="metrics matching-metrics" aria-label="Matching records summary">
+        <div class="metric"><span id="matching-label">Matching permits</span><strong id="metric-total">—</strong></div>
+        <div class="metric"><span>Single-family</span><strong id="metric-homes">—</strong></div>
+        <div class="metric"><span>Multifamily</span><strong id="metric-multis">—</strong></div>
+        <div class="metric"><span>Commercial</span><strong id="metric-commercial">—</strong></div>
+        <div class="metric" id="metric-other-card" hidden><span id="metric-other-label">Other types</span><strong id="metric-other">—</strong></div>
+        <div class="metric valuation-metric"><span id="valuation-label">Reported permit valuation</span><strong id="metric-valuation">—</strong><small id="metric-valuation-coverage"></small></div>
+      </div>
+      <p id="active-filters" class="muted"></p>
+      <p id="site-basis" class="muted" hidden>Site summary counts and valuations use one permit per same-address group, selected by the current sort.</p>
+    </section>
+    <section class="panel results-panel" aria-labelledby="results-heading">
+      <div class="result-heading"><h2 id="results-heading">Building permits</h2><p id="resultcount" aria-live="polite">Loading permit records…</p></div>
       <div class="tablewrap">
-        <table><thead><tr><th>Score</th><th>Issued</th><th>Permit / project</th><th>Other permits at site</th><th>Site address</th><th>Jurisdiction</th><th>Building type</th><th>Valuation</th><th>Official activity</th><th>Other dates</th><th>Sales follow-up</th><th>Permit record / search</th><th>Raw source data</th></tr></thead><tbody id="leadrows"><tr><td colspan="13" class="empty">No live snapshot published yet. The first verified ingestion run will populate this view.</td></tr></tbody></table>
+        <table id="permit-table"><thead><tr><th id="site-score-heading" hidden>Score</th><th>Issued</th><th>Permit / project</th><th>Other permits at site</th><th>Site address</th><th>Jurisdiction</th><th>Building type</th><th>Valuation</th><th>Official activity</th><th>Other dates</th><th>Sales follow-up</th><th>Permit record / search</th><th>Raw source data</th></tr></thead><tbody id="leadrows"><tr><td colspan="13" class="empty">No live snapshot published yet. The first verified ingestion run will populate this view.</td></tr></tbody></table>
       </div>
       <div class="tablefoot"><span id="row-limit"></span><span>Issue and inspection dates come from official records. Follow-up recommendations are not construction stages.</span></div>
       <nav class="record-pagination" aria-label="Permit result pages">
@@ -74,19 +73,8 @@
         <label for="page-size">Rows per page</label>
         <select id="page-size"><option>25</option><option selected>50</option><option>100</option></select>
       </nav>
-      <div class="timeline-legend"><strong>Site grouping:</strong> Records are grouped only when their issuing city and normalized street address match. This is a sales convenience, not proof they belong to one construction project, builder, or customer. Site view shows the highest-scored matching permit, with other numbers expandable. The counts apply to your current filters; exports reflect the selected view.</div>
-      <div class="timeline-legend"><strong>How timing works:</strong> "Inspection recorded" means the city published a last-inspection date; it does not prove construction started, reached a specific phase, or remains active. "No inspection date" means the field exists but is blank. "Not published" means this data feed has no inspection date field. Dates shown under "Other dates" are agency-reported application and expiration dates, never estimated starts.</div>
     </section>
 
-    <section class="panel secondary" id="about-timing">
-      <div class="panelhead"><div><div class="section-kicker">HOW TO READ CONSTRUCTION TIMING</div><h2>Verified records, not projected starts</h2>
-      <p>Three different kinds of timing information are kept separate to help salespeople prioritize responsibly.</p></div></div>
-      <div class="coverage-grid">
-        <article class="coverage-card"><strong>Official permit dates</strong><p>Issued, applied, inspected, and expiration dates appear only where municipal source fields supply them.</p></article>
-        <article class="coverage-card"><strong>Inspection evidence</strong><p>A last-inspection date means an inspection record exists. It does not confirm site progress, the work phase, or whether the project is still active.</p></article>
-        <article class="coverage-card"><strong>Suggested sales timing</strong><p>Contact windows are based solely on days since issuance. They are not predicted groundbreakings, construction schedules or completion dates.</p></article>
-      </div>
-    </section>
     <section class="panel secondary" id="lenexa-planning">
       <div class="panelhead">
         <div><div class="section-kicker">EARLY-STAGE SALES OPPORTUNITIES — NOT ISSUED PERMITS</div>
@@ -110,11 +98,27 @@
       </div>
       <div class="timeline-legend">Planning applications are manually reviewed, not live-permit data. No permit number, issue date, start date, builder assignment, or construction status is verified by this list. Application status may change after the stated review date. The Lenexa permit portal is provided for independent follow-up.</div>
     </section>
-    <section class="panel secondary" id="coverage">
-      <div class="panelhead"><div><div class="section-kicker">SOURCE REGISTRY</div><h2>Jurisdiction coverage</h2><p>Official agency links and live-feed readiness. Kansas City, KS has a public permit search but no verified bulk feed; its public GIS catalogs are checked separately.</p></div></div>
-      <div id="coverage-grid" class="coverage-grid"></div>
-    </section>
-
+    <div class="dashboard-disclosures">
+      <details id="coverage" data-secondary>
+        <summary>Jurisdiction coverage</summary>
+        <p><strong id="source-feed-count">—</strong> municipal feeds in the published Kansas City metro snapshot.</p>
+        <div id="coverage-grid" class="coverage-grid"></div>
+      </details>
+      <details id="source-monitor" data-secondary>
+        <summary>Wyandotte public-source monitor</summary>
+        <p>Kansas City, KS has a public permit search. Bulk permit collection remains unverified.</p>
+        <p id="source-monitor-status" class="muted">Loading the public GIS review.</p>
+      </details>
+      <details id="about-timing" data-secondary>
+        <summary>Downloads and data notes</summary>
+        <p>CSV exports include all records matching the selected view and filters.</p>
+        <p>Inspection dates are agency-reported. Sales follow-up is based on days since issuance. Construction starts are unverified.</p>
+        <p>Site groups use the same issuing city and normalized street address. Project, builder, and customer relationships require separate evidence.</p>
+        <p><strong id="metric-sites">—</strong> site groups · <strong id="metric-inspections">—</strong> with an inspection date · <strong id="metric-priority">—</strong> scored 75+ in the matching view</p>
+        <p><a href="data/permits.json">Permit JSON</a> · <a href="data/lenexa_planning.json">Lenexa planning JSON</a> · <a href="https://github.com/destrynielsen-maker/Kansas-Missouri-Corey/actions/workflows/refresh.yml" target="_blank" rel="noopener noreferrer">Refresh workflow</a></p>
+        <button id="reload" class="subtle" type="button">Reload published snapshot</button>
+      </details>
+    </div>
     <footer>
       <div><b>Kansas–Missouri Construction Intelligence</b><p>Independent sales research dashboard. Not affiliated with any city or county.</p></div>
       <div><p>Issued permits do not confirm construction has begun, is ongoing, or is complete. Official data can be delayed or corrected.</p><p>Manual refresh: GitHub Actions → Refresh permit data → Run workflow.</p></div>

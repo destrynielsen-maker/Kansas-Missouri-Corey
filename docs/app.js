@@ -7,7 +7,9 @@ const LENEXA_PORTAL_URL = "https://aca-prod.accela.com/LENEXA/Default.aspx";
 const SOURCE_MONITOR_URL = "./data/source_health.json";
 const WORKFLOW_URL = "https://github.com/destrynielsen-maker/Kansas-Missouri-Corey/actions/workflows/refresh.yml";
 const els = {};
-const fields = ["search","state","city","category","days","score","sort","activity","followup","viewmode"];
+const fields = ["search","state","category","days","score","sort","activity","followup","viewmode"];
+const municipalIssuers = new Set(["Kansas City, MO","Overland Park, KS","Olathe, KS","Independence, MO","Lee's Summit, MO"]);
+let geography = null;
 let snapshot = null;
 let filtered = [];
 let filteredPermits = [];
@@ -204,15 +206,9 @@ function renderTable(rows){
   tbody.appendChild(frag);
   text("row-limit",rows.length>300?"Showing first 300; CSV export includes all " + rows.length.toLocaleString() + " filtered permits.":"Showing all " + rows.length.toLocaleString() + " matching permits.");
 }
-function setCityOptions(){
-  const select=el("city");
-  const prev=select.value;
+function setGeographyOptions(){
   const state=el("state").value;
-  select.replaceChildren();
-  const o=document.createElement("option");o.value="";o.textContent="All cities";select.appendChild(o);
-  const names=Array.from(new Set((snapshot?.permits||[]).filter(function(x){return !state||x.state===state;}).map(function(x){return x.jurisdiction;}))).sort();
-  for(const name of names){const opt=document.createElement("option");opt.value=name;opt.textContent=name;select.appendChild(opt);}
-  if(names.includes(prev))select.value=prev;
+  geography.setRecords((snapshot?.permits||[]).filter(function(row){return !state||row.state===state;}));
 }
 function applyFilters(){
   if(!snapshot || !snapshot.generated_at){
@@ -220,7 +216,6 @@ function applyFilters(){
   }
   const q=el("search").value.trim().toLowerCase();
   const state=el("state").value;
-  const city=el("city").value;
   const cat=el("category").value;
   const days=Number(el("days").value);
   const score=Number(el("score").value);
@@ -229,7 +224,7 @@ function applyFilters(){
   const today=new Date();today.setHours(0,0,0,0);
   filteredPermits=(snapshot.permits||[]).filter(function(p){
     if(state && p.state!==state) return false;
-    if(city && p.jurisdiction!==city) return false;
+    if(!geography.matches(p)) return false;
     if(cat && p.category!==cat) return false;
     if((p.score||0)<score) return false;
     if(activity && evidenceKind(p)!==activity)return false;
@@ -352,7 +347,7 @@ async function load(){
       const when=new Date(data.generated_at).toLocaleString("en-US",{dateStyle:"medium",timeStyle:"short"});
       status.textContent="Snapshot "+when+(age>48?" • STALE — refresh needed":" • Ready");
     }
-    setCityOptions();
+    setGeographyOptions();
     applyFilters();
   }catch(err){
     snapshot=null;filtered=[];filteredPermits=[];siteRowsById=new Map();text("source-feed-count","—");status.textContent="Snapshot unavailable — no live results claimed.";
@@ -488,9 +483,14 @@ function exportLenexaPlanning(){
 }
 
 document.addEventListener("DOMContentLoaded",function(){
+  geography=PermitGeography.mount({
+    countyHost:el("county-filter"), cityHost:el("city-filter"),
+    getCounty:row=>row.county, getCity:row=>municipalIssuers.has(row.jurisdiction)?row.jurisdiction:"",
+    getState:row=>row.state, onChange:applyFilters,
+  });
   for(const id of fields){
     el(id).addEventListener(id==="search"?"input":"change",function(){
-      if(id==="state")setCityOptions();
+      if(id==="state")setGeographyOptions();
       applyFilters();
     });
   }

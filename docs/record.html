@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Record details · Kansas–Missouri Construction Intelligence</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="record-view.js"></script>
+  <script defer src="record.js"></script>
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="index.html">Kansas–Missouri Construction Intelligence</a></header>
+  <main class="shell record-page">
+    <a href="index.html#leads" id="back-to-results">Back to permit explorer</a>
+    <article class="panel record-detail">
+      <p id="record-status" role="status">Loading the published record…</p>
+      <h1 id="record-title" hidden></h1>
+      <p id="record-context"></p>
+      <div id="record-evidence" class="record-evidence" aria-label="Official evidence"></div>
+      <dl id="record-fields" class="record-fields"></dl>
+      <section id="related-records" hidden><h2>Other permits at this address</h2><p>Same-address records are not proof of one construction project.</p><ul id="related-list"></ul></section>
+      <details id="all-recorded-fields" hidden><summary>All published fields</summary><dl id="all-fields" class="record-fields"></dl></details>
+    </article>
+  </main>
+</body>
+</html>

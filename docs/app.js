@@ -16,11 +16,23 @@ let filteredPermits = [];
 let siteRowsById = new Map();
 let lenexaPlanning = null;
 let lenexaFiltered = [];
+let pageNumber = 1;
 
 function el(id){ return document.getElementById(id); }
 function text(id,value){ el(id).textContent = value; }
 function asString(v){ return v == null ? "" : String(v); }
 function safeLink(url){ return typeof url === "string" && /^https:\/\/[A-Za-z0-9.-]+(?=[:/]|$)/.test(url) ? url : null; }
+function recordEvidence(item){
+  return RecordView.links([
+    {url:item.link_kind==="record"?item.permit_url:null,kind:"record"},
+    {url:item.source_url_scope!=="dataset"?item.source_url:null,kind:"data"},
+    {url:item.link_kind==="search"?item.permit_url:null,kind:"search"},
+    {url:item.source_url_scope==="dataset"?item.source_url:null,kind:"dataset"}
+  ]);
+}
+function localRecordLink(item,planning=false){
+  return "record.html?"+new URLSearchParams({id:item.id,...(planning?{view:"planning"}:{})});
+}
 function dateLocal(iso){
   if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return null;
   const p=iso.split("-").map(Number);
@@ -154,7 +166,9 @@ function siteMatchCell(row,item){
     const list=document.createElement("ul");
     for(const member of members){
       const li=document.createElement("li");
-      li.textContent=member.permit_number+(member.id===item.id?" (displayed)":"");
+      const link=document.createElement("a");link.href=localRecordLink(member);link.textContent=member.permit_number;
+      li.appendChild(link);
+      if(member.id===item.id)li.appendChild(document.createTextNode(" (displayed)"));
       list.appendChild(li);
     }
     details.appendChild(list);
@@ -164,12 +178,20 @@ function siteMatchCell(row,item){
 
 function renderTable(rows){
   const tbody=el("leadrows"); tbody.replaceChildren();
+  const page=RecordView.pageWindow(rows.length,el("page-size").value,pageNumber);
+  pageNumber=page.page;
+  el("previous-page").disabled=page.page===1;
+  el("next-page").disabled=page.page===page.pages;
+  text("page-summary","Page "+page.page+" of "+page.pages);
+  const shown=rows.length?(page.start+1).toLocaleString()+"–"+page.end.toLocaleString():"0";
+  text("row-limit","Shown "+shown+" of "+rows.length.toLocaleString()+" matching "+(el("viewmode").value==="site"?"sites":"permit records")+". CSV includes the complete matching view.");
+  if(!snapshot||!snapshot.generated_at)text("row-limit","Record counts are unavailable until a validated snapshot loads.");
   if (!rows.length){
     const tr=document.createElement("tr");
     const td=cell(tr,snapshot && snapshot.generated_at?"No permits match these filters. Try a larger date window or a different city.":"No verified data snapshot yet. Run the GitHub refresh workflow to populate this dashboard.","empty");
-    td.colSpan=13; tbody.appendChild(tr); text("row-limit","");return;
+    td.colSpan=13; tbody.appendChild(tr);return;
   }
-  const display=rows.slice(0,300);
+  const display=rows.slice(page.start,page.end);
   const frag=document.createDocumentFragment();
   for (const item of display){
     const tr=document.createElement("tr");
@@ -180,8 +202,15 @@ function renderTable(rows){
     cell(tr,item.issued || "—");
     const idCell=cell(tr,"");
     const number=document.createElement("div");
-    number.className="permitno";number.textContent=item.permit_number || "—";
+    number.className="permitno";
+    const evidence=recordEvidence(item),primary=evidence[0];
+    if(primary){
+      const official=document.createElement("a");official.href=primary.url;official.target="_blank";official.rel="noopener noreferrer";
+      official.textContent=item.permit_number||"Official evidence";official.title=primary.label;number.appendChild(official);
+      const kind=document.createElement("small");kind.className="activity-note";kind.textContent=primary.label;number.appendChild(kind);
+    }else number.textContent=item.permit_number||"—";
     idCell.appendChild(number);
+    const details=document.createElement("a");details.href=localRecordLink(item);details.textContent="View full details";details.className="record-detail-link";idCell.appendChild(details);
     if(item.project){
       const project=document.createElement("div");
       project.className="project";project.textContent=item.project;project.title=item.project;
@@ -204,13 +233,18 @@ function renderTable(rows){
     frag.appendChild(tr);
   }
   tbody.appendChild(frag);
-  text("row-limit",rows.length>300?"Showing first 300; CSV export includes all " + rows.length.toLocaleString() + " filtered permits.":"Showing all " + rows.length.toLocaleString() + " matching permits.");
 }
 function setGeographyOptions(){
   const state=el("state").value;
   geography.setRecords((snapshot?.permits||[]).filter(function(row){return !state||row.state===state;}));
 }
+function showAllPublishedPermits(){
+  for(const id of ["search","state","category","activity","followup"])el(id).value="";
+  el("days").value="0";el("score").value="0";el("sort").value="score";el("viewmode").value="permit";
+  geography.clear();setGeographyOptions();applyFilters();
+}
 function applyFilters(){
+  pageNumber=1;
   if(!snapshot || !snapshot.generated_at){
     renderTable([]);text("resultcount","Awaiting initial validated feed run."); return;
   }
@@ -230,7 +264,7 @@ function applyFilters(){
     if(activity && evidenceKind(p)!==activity)return false;
     if(followup && followupBand(daysSinceIssued(p.issued)).key!==followup)return false;
     const d=dateLocal(p.issued);
-    if(!d || Math.floor((today-d)/86400000)>days) return false;
+    if(days>0 && (!d || Math.floor((today-d)/86400000)>days)) return false;
     if(q && ![p.permit_number,p.address,p.jurisdiction,p.project,p.work_class,p.permit_type,p.county].some(function(x){return asString(x).toLowerCase().includes(q);}))return false;
     return true;
   });
@@ -247,8 +281,8 @@ function applyFilters(){
     ? Array.from(siteRowsById.values()).map(function(group){return group[0];})
     : filteredPermits.slice();
   const viewName=el("viewmode").value==="site"?"site opportunities":"permit records";
-  text("resultcount",filtered.length.toLocaleString()+" "+viewName+" from "+
-       filteredPermits.length.toLocaleString()+" permits • "+days+"-day view");
+  text("resultcount","Published: "+snapshot.permits.length.toLocaleString()+" permit records • Matching: "+
+       filteredPermits.length.toLocaleString()+" permits / "+filtered.length.toLocaleString()+" "+viewName+" • "+(days>0?days+"-day view":"all dates"));
   text("metric-total",filteredPermits.length.toLocaleString());
   text("metric-sites",siteRowsById.size.toLocaleString());
   text("metric-total-sub","Official permit records after filters");
@@ -415,7 +449,9 @@ function renderLenexaPlanning(){
   const frag=document.createDocumentFragment();
   for(const item of lenexaFiltered){
     const tr=document.createElement("tr");tr.className="planning-row";
-    cell(tr,item.project,"planning-name");
+    const project=cell(tr,"","planning-name");
+    const details=document.createElement("a");details.href=localRecordLink(item,true);details.textContent=item.project;project.appendChild(details);
+    const caption=document.createElement("small");caption.className="activity-note";caption.textContent="View full planning details";project.appendChild(caption);
     const loc=cell(tr,item.location,"planning-location");
     if(item.location_precision==="approximate"){
       const small=document.createElement("span");small.className="activity-note";
@@ -435,8 +471,8 @@ function renderLenexaPlanning(){
     const tr=document.createElement("tr"),td=cell(tr,"No planning applications match these filters.","empty");td.colSpan=7;frag.appendChild(tr);
   }
   tbody.appendChild(frag);
-  text("lenexa-count",lenexaFiltered.length+" displayed of "+lenexaPlanning.opportunities.length+
-       " planning entries (excluded from issued-permit totals)");
+  text("lenexa-count","Published: "+lenexaPlanning.opportunities.length+" planning entries • Matching: "+lenexaFiltered.length+
+       " • Shown: "+lenexaFiltered.length+" (excluded from issued-permit totals)");
   el("export-lenexa").disabled=!lenexaFiltered.length;
 }
 async function loadLenexaPlanning(){
@@ -495,7 +531,11 @@ document.addEventListener("DOMContentLoaded",function(){
     });
   }
   el("reload").addEventListener("click",load);
+  el("show-all-permits").addEventListener("click",showAllPublishedPermits);
   el("export").addEventListener("click",exportCsv);
+  el("previous-page").addEventListener("click",function(){pageNumber--;renderTable(filtered);});
+  el("next-page").addEventListener("click",function(){pageNumber++;renderTable(filtered);});
+  el("page-size").addEventListener("change",function(){pageNumber=1;renderTable(filtered);});
   for(const id of ["lenexa-search","lenexa-status","lenexa-category"]){
     el(id).addEventListener(id==="lenexa-search"?"input":"change",renderLenexaPlanning);
   }

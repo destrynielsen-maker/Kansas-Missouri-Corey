@@ -1,23 +1,23 @@
 {
-  "source_snapshot": "2026-12-12T16:43:00+00:00",
-  "total_records": 699,
+  "source_snapshot": "2026-12-13T13:22:12+00:00",
+  "total_records": 694,
   "site_stats": {
-    "unique_sites": 683,
+    "unique_sites": 678,
     "multiple_permit_sites": 6,
     "permits_on_multiple_permit_sites": 22
   },
   "by_category": {
-    "Single-family": 477,
-    "Commercial": 89,
+    "Single-family": 473,
+    "Commercial": 88,
     "Addition": 82,
     "Multifamily": 51
   },
   "by_state": {
-    "MO": 437,
-    "KS": 262
+    "MO": 435,
+    "KS": 259
   },
   "direct_record_count": 0,
-  "public_search_count": 699,
+  "public_search_count": 694,
   "issues_to_review": [],
   "jurisdictions": {
     "Independence, MO": {
@@ -188,8 +188,8 @@
             "direct_record": false
           },
           {
-            "permit": "2026-04764",
-            "date": "2026-11-12",
+            "permit": "2026-04964",
+            "date": "2026-11-19",
             "type": "Residential",
             "class": "Addition",
             "project": "",
@@ -197,8 +197,8 @@
             "direct_record": false
           },
           {
-            "permit": "2026-04964",
-            "date": "2026-11-19",
+            "permit": "2026-04188",
+            "date": "2026-11-04",
             "type": "Residential",
             "class": "Addition",
             "project": "",
@@ -376,8 +376,8 @@
             "direct_record": false
           },
           {
-            "permit": "CPBR-2026-02833",
-            "date": "2026-11-12",
+            "permit": "CPBR-2026-02681",
+            "date": "2026-11-13",
             "type": "CPPU - Building (Residential)",
             "class": "Single Family - Addition",
             "project": "",
@@ -385,11 +385,11 @@
             "direct_record": false
           },
           {
-            "permit": "CPBR-2026-02681",
-            "date": "2026-11-13",
-            "type": "CPPU - Building (Residential)",
-            "class": "Single Family - Addition",
-            "project": "",
+            "permit": "CPBC-2026-01165",
+            "date": "2026-11-17",
+            "type": "CPPU - Building (Commercial)",
+            "class": "Addition",
+            "project": "The Ethans Apartments Decks Building 8",
             "address_present": true,
             "direct_record": false
           }
@@ -399,48 +399,47 @@
       }
     },
     "Lee's Summit, MO": {
-      "unique_sites": 84,
+      "unique_sites": 82,
       "multiple_permit_sites": 0,
       "permits_on_multiple_permit_sites": 0,
       "inspection_evidence": {
-        "field_not_published": 84
+        "field_not_published": 82
       },
       "timeline_dates": {
         "application_date": 0,
         "last_inspection_date": 0,
-        "expiration_date": 83,
+        "expiration_date": 81,
         "finaled_date": 0,
         "warnings": 0
       },
-      "count": 84,
-      "earliest_issue": "2026-08-14",
+      "count": 82,
+      "earliest_issue": "2026-08-18",
       "latest_issue": "2026-12-11",
       "categories": {
-        "Single-family": 73,
-        "Commercial": 7,
+        "Single-family": 72,
+        "Commercial": 6,
         "Multifamily": 4
       },
       "statuses": {
-        "Issued": 82,
-        "Waiting for Resubmittal": 1,
-        "Permit(s) Issued ": 1
+        "Issued": 81,
+        "Waiting for Resubmittal": 1
       },
       "link_kinds": {
-        "search": 84
+        "search": 82
       },
       "missing_address": 0,
-      "missing_valuation": 84,
+      "missing_valuation": 82,
       "zero_valuation": 0,
       "top_types": [
         {
           "permit_type": "NEW SINGLE FAMILY",
           "work_class": "(empty)",
-          "count": 73
+          "count": 72
         },
         {
           "permit_type": "NEW COMMERCIAL",
           "work_class": "(empty)",
-          "count": 7
+          "count": 6
         },
         {
           "permit_type": "NEW DUPLEX",
@@ -523,8 +522,8 @@
             "direct_record": false
           },
           {
-            "permit": "PRCOM20263201",
-            "date": "2026-08-14",
+            "permit": "PRCOM20252284",
+            "date": "2026-08-24",
             "type": "NEW COMMERCIAL",
             "class": "",
             "project": "",
@@ -532,8 +531,8 @@
             "direct_record": false
           },
           {
-            "permit": "PRCOM20252284",
-            "date": "2026-08-24",
+            "permit": "PRCOM20261770",
+            "date": "2026-08-27",
             "type": "NEW COMMERCIAL",
             "class": "",
             "project": "",
@@ -547,11 +546,11 @@
       }
     },
     "Olathe, KS": {
-      "unique_sites": 143,
+      "unique_sites": 140,
       "multiple_permit_sites": 0,
       "permits_on_multiple_permit_sites": 0,
       "inspection_evidence": {
-        "field_not_published": 143
+        "field_not_published": 140
       },
       "timeline_dates": {
         "application_date": 0,
@@ -560,19 +559,19 @@
         "finaled_date": 0,
         "warnings": 0
       },
-      "count": 143,
-      "earliest_issue": "2026-08-14",
+      "count": 140,
+      "earliest_issue": "2026-08-17",
       "latest_issue": "2026-12-09",
       "categories": {
-        "Single-family": 125,
+        "Single-family": 122,
         "Multifamily": 9,
         "Commercial": 9
       },
       "statuses": {
-        "Issued": 143
+        "Issued": 140
       },
       "link_kinds": {
-        "search": 143
+        "search": 140
       },
       "missing_address": 0,
       "missing_valuation": 0,
@@ -581,7 +580,7 @@
         {
           "permit_type": "Building - Residential",
           "work_class": "Single Family",
-          "count": 125
+          "count": 122
         },
         {
           "permit_type": "Building - Commercial",

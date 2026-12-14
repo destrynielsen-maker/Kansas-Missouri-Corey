@@ -1,23 +1,23 @@
 {
-  "source_snapshot": "2026-12-13T13:22:12+00:00",
-  "total_records": 694,
+  "source_snapshot": "2026-12-14T13:26:28+00:00",
+  "total_records": 697,
   "site_stats": {
-    "unique_sites": 678,
+    "unique_sites": 681,
     "multiple_permit_sites": 6,
     "permits_on_multiple_permit_sites": 22
   },
   "by_category": {
-    "Single-family": 473,
+    "Single-family": 476,
     "Commercial": 88,
     "Addition": 82,
     "Multifamily": 51
   },
   "by_state": {
     "MO": 435,
-    "KS": 259
+    "KS": 262
   },
   "direct_record_count": 0,
-  "public_search_count": 694,
+  "public_search_count": 697,
   "issues_to_review": [],
   "jurisdictions": {
     "Independence, MO": {
@@ -280,15 +280,6 @@
       "samples_by_category": {
         "Single-family": [
           {
-            "permit": "CPBR-2026-02988",
-            "date": "2026-12-06",
-            "type": "CPPU - Building (Residential)",
-            "class": "Single Family - New",
-            "project": "",
-            "address_present": true,
-            "direct_record": false
-          },
-          {
             "permit": "CPBR-2026-02976",
             "date": "2026-12-07",
             "type": "CPPU - Building (Residential)",
@@ -299,6 +290,15 @@
           },
           {
             "permit": "CPBR-2026-02998",
+            "date": "2026-12-07",
+            "type": "CPPU - Building (Residential)",
+            "class": "Single Family - New",
+            "project": "",
+            "address_present": true,
+            "direct_record": false
+          },
+          {
+            "permit": "CPBR-2026-02999",
             "date": "2026-12-07",
             "type": "CPPU - Building (Residential)",
             "class": "Single Family - New",
@@ -376,20 +376,20 @@
             "direct_record": false
           },
           {
-            "permit": "CPBR-2026-02681",
-            "date": "2026-11-13",
-            "type": "CPPU - Building (Residential)",
-            "class": "Single Family - Addition",
-            "project": "",
-            "address_present": true,
-            "direct_record": false
-          },
-          {
             "permit": "CPBC-2026-01165",
             "date": "2026-11-17",
             "type": "CPPU - Building (Commercial)",
             "class": "Addition",
             "project": "The Ethans Apartments Decks Building 8",
+            "address_present": true,
+            "direct_record": false
+          },
+          {
+            "permit": "CPBR-2026-02807",
+            "date": "2026-11-18",
+            "type": "CPPU - Building (Residential)",
+            "class": "Single Family - Addition",
+            "project": "",
             "address_present": true,
             "direct_record": false
           }
@@ -546,11 +546,11 @@
       }
     },
     "Olathe, KS": {
-      "unique_sites": 140,
+      "unique_sites": 143,
       "multiple_permit_sites": 0,
       "permits_on_multiple_permit_sites": 0,
       "inspection_evidence": {
-        "field_not_published": 140
+        "field_not_published": 143
       },
       "timeline_dates": {
         "application_date": 0,
@@ -559,19 +559,19 @@
         "finaled_date": 0,
         "warnings": 0
       },
-      "count": 140,
+      "count": 143,
       "earliest_issue": "2026-08-17",
-      "latest_issue": "2026-12-09",
+      "latest_issue": "2026-12-11",
       "categories": {
-        "Single-family": 122,
+        "Single-family": 125,
         "Multifamily": 9,
         "Commercial": 9
       },
       "statuses": {
-        "Issued": 140
+        "Issued": 143
       },
       "link_kinds": {
-        "search": 140
+        "search": 143
       },
       "missing_address": 0,
       "missing_valuation": 0,
@@ -580,7 +580,7 @@
         {
           "permit_type": "Building - Residential",
           "work_class": "Single Family",
-          "count": 122
+          "count": 125
         },
         {
           "permit_type": "Building - Commercial",
@@ -611,6 +611,15 @@
       "samples_by_category": {
         "Single-family": [
           {
+            "permit": "BR26-1465",
+            "date": "2026-12-11",
+            "type": "Building - Residential",
+            "class": "Single Family",
+            "project": "SFR",
+            "address_present": true,
+            "direct_record": false
+          },
+          {
             "permit": "BR26-1418",
             "date": "2026-11-18",
             "type": "Building - Residential",
@@ -622,15 +631,6 @@
           {
             "permit": "BR26-1440",
             "date": "2026-11-30",
-            "type": "Building - Residential",
-            "class": "Single Family",
-            "project": "SFR",
-            "address_present": true,
-            "direct_record": false
-          },
-          {
-            "permit": "BR26-1448",
-            "date": "2026-12-07",
             "type": "Building - Residential",
             "class": "Single Family",
             "project": "SFR",
@@ -706,12 +706,12 @@
       "multiple_permit_sites": 0,
       "permits_on_multiple_permit_sites": 0,
       "inspection_evidence": {
-        "inspection_recorded": 89,
-        "date_not_reported": 30
+        "inspection_recorded": 90,
+        "date_not_reported": 29
       },
       "timeline_dates": {
         "application_date": 119,
-        "last_inspection_date": 89,
+        "last_inspection_date": 90,
         "expiration_date": 119,
         "finaled_date": 0,
         "warnings": 0

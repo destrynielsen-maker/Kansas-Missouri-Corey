@@ -1,23 +1,23 @@
 {
-  "source_snapshot": "2026-12-15T13:25:40+00:00",
-  "total_records": 719,
+  "source_snapshot": "2026-12-16T13:20:02+00:00",
+  "total_records": 702,
   "site_stats": {
-    "unique_sites": 703,
+    "unique_sites": 686,
     "multiple_permit_sites": 6,
     "permits_on_multiple_permit_sites": 22
   },
   "by_category": {
-    "Single-family": 488,
-    "Commercial": 92,
-    "Addition": 88,
-    "Multifamily": 51
+    "Single-family": 478,
+    "Commercial": 90,
+    "Addition": 87,
+    "Multifamily": 47
   },
   "by_state": {
-    "MO": 456,
-    "KS": 263
+    "MO": 445,
+    "KS": 257
   },
   "direct_record_count": 0,
-  "public_search_count": 719,
+  "public_search_count": 702,
   "issues_to_review": [],
   "jurisdictions": {
     "Independence, MO": {
@@ -211,50 +211,50 @@
       }
     },
     "Kansas City, MO": {
-      "unique_sites": 329,
+      "unique_sites": 319,
       "multiple_permit_sites": 6,
       "permits_on_multiple_permit_sites": 22,
       "inspection_evidence": {
-        "date_not_reported": 203,
-        "inspection_recorded": 142
+        "date_not_reported": 199,
+        "inspection_recorded": 136
       },
       "timeline_dates": {
-        "application_date": 345,
-        "last_inspection_date": 142,
+        "application_date": 335,
+        "last_inspection_date": 136,
         "expiration_date": 0,
         "finaled_date": 0,
         "warnings": 0
       },
-      "count": 345,
-      "earliest_issue": "2026-08-17",
+      "count": 335,
+      "earliest_issue": "2026-08-18",
       "latest_issue": "2026-12-14",
       "categories": {
-        "Single-family": 197,
-        "Commercial": 67,
+        "Single-family": 192,
+        "Commercial": 66,
         "Addition": 51,
-        "Multifamily": 30
+        "Multifamily": 26
       },
       "statuses": {
-        "Issued": 341,
+        "Issued": 331,
         "Open-Active": 3,
         "Issued - Subject To Conditions": 1
       },
       "link_kinds": {
-        "search": 345
+        "search": 335
       },
       "missing_address": 0,
-      "missing_valuation": 344,
+      "missing_valuation": 334,
       "zero_valuation": 0,
       "top_types": [
         {
           "permit_type": "CPPU - Building (Residential)",
           "work_class": "Single Family - New",
-          "count": 197
+          "count": 192
         },
         {
           "permit_type": "CPPU - Building (Commercial)",
           "work_class": "New",
-          "count": 67
+          "count": 66
         },
         {
           "permit_type": "CPPU - Building (Residential)",
@@ -264,7 +264,7 @@
         {
           "permit_type": "CPPU - Building (Residential)",
           "work_class": "Townhouse - New",
-          "count": 30
+          "count": 26
         },
         {
           "permit_type": "CPPU - Building (Commercial)",
@@ -280,8 +280,8 @@
       "samples_by_category": {
         "Single-family": [
           {
-            "permit": "CPBR-2026-02994",
-            "date": "2026-12-08",
+            "permit": "CPBR-2026-02512",
+            "date": "2026-12-09",
             "type": "CPPU - Building (Residential)",
             "class": "Single Family - New",
             "project": "",
@@ -289,8 +289,8 @@
             "direct_record": false
           },
           {
-            "permit": "CPBR-2026-03003",
-            "date": "2026-12-08",
+            "permit": "CPBR-2026-02933",
+            "date": "2026-12-09",
             "type": "CPPU - Building (Residential)",
             "class": "Single Family - New",
             "project": "",
@@ -298,8 +298,8 @@
             "direct_record": false
           },
           {
-            "permit": "CPBR-2026-03019",
-            "date": "2026-12-08",
+            "permit": "CPBR-2026-03023",
+            "date": "2026-12-10",
             "type": "CPPU - Building (Residential)",
             "class": "Single Family - New",
             "project": "",
@@ -318,8 +318,8 @@
             "direct_record": false
           },
           {
-            "permit": "CPBR-2026-02300",
-            "date": "2026-09-16",
+            "permit": "CPBR-2026-02337",
+            "date": "2026-09-23",
             "type": "CPPU - Building (Residential)",
             "class": "Townhouse - New",
             "project": "Monarch Townhouse 4 Unit Slab Master Plan",
@@ -327,7 +327,7 @@
             "direct_record": false
           },
           {
-            "permit": "CPBR-2026-02337",
+            "permit": "CPBR-2026-02338",
             "date": "2026-09-23",
             "type": "CPPU - Building (Residential)",
             "class": "Townhouse - New",
@@ -337,15 +337,6 @@
           }
         ],
         "Commercial": [
-          {
-            "permit": "CPBC-2026-01253",
-            "date": "2026-12-08",
-            "type": "CPPU - Building (Commercial)",
-            "class": "New",
-            "project": "Dobbs Tire and Auto Center Building",
-            "address_present": true,
-            "direct_record": false
-          },
           {
             "permit": "CPBC-2026-01269",
             "date": "2026-12-09",
@@ -363,33 +354,42 @@
             "project": "Bayer Elevator Addition",
             "address_present": true,
             "direct_record": false
+          },
+          {
+            "permit": "CPBC-2026-01230",
+            "date": "2026-12-03",
+            "type": "CPPU - Building (Commercial)",
+            "class": "New",
+            "project": "Five Four Restaurant & Drafthouse Building",
+            "address_present": true,
+            "direct_record": false
           }
         ],
         "Addition": [
-          {
-            "permit": "CPBC-2026-01152",
-            "date": "2026-12-08",
-            "type": "CPPU - Building (Commercial)",
-            "class": "Addition",
-            "project": "Essential Families",
-            "address_present": true,
-            "direct_record": false
-          },
-          {
-            "permit": "CPBR-2026-03031",
-            "date": "2026-12-08",
-            "type": "CPPU - Building (Residential)",
-            "class": "Single Family - Addition",
-            "project": "",
-            "address_present": true,
-            "direct_record": false
-          },
           {
             "permit": "CPBC-2026-01271",
             "date": "2026-12-10",
             "type": "CPPU - Building (Commercial)",
             "class": "Addition",
             "project": "Children's Mercy HOC Renovation",
+            "address_present": true,
+            "direct_record": false
+          },
+          {
+            "permit": "CPBC-2026-01286",
+            "date": "2026-12-10",
+            "type": "CPPU - Building (Commercial)",
+            "class": "Addition",
+            "project": "Costco Midtown Member Loading Canopy",
+            "address_present": true,
+            "direct_record": false
+          },
+          {
+            "permit": "CPBR-2026-03049",
+            "date": "2026-12-11",
+            "type": "CPPU - Building (Residential)",
+            "class": "Single Family - Addition",
+            "project": "",
             "address_present": true,
             "direct_record": false
           }
@@ -399,11 +399,11 @@
       }
     },
     "Lee's Summit, MO": {
-      "unique_sites": 82,
+      "unique_sites": 81,
       "multiple_permit_sites": 0,
       "permits_on_multiple_permit_sites": 0,
       "inspection_evidence": {
-        "field_not_published": 82
+        "field_not_published": 81
       },
       "timeline_dates": {
         "application_date": 0,
@@ -412,23 +412,22 @@
         "finaled_date": 0,
         "warnings": 0
       },
-      "count": 82,
+      "count": 81,
       "earliest_issue": "2026-08-18",
       "latest_issue": "2026-12-11",
       "categories": {
         "Single-family": 72,
-        "Commercial": 6,
+        "Commercial": 5,
         "Multifamily": 4
       },
       "statuses": {
-        "Issued": 81,
-        "Waiting for Resubmittal": 1
+        "Issued": 81
       },
       "link_kinds": {
-        "search": 82
+        "search": 81
       },
       "missing_address": 0,
-      "missing_valuation": 82,
+      "missing_valuation": 81,
       "zero_valuation": 0,
       "top_types": [
         {
@@ -439,7 +438,7 @@
         {
           "permit_type": "NEW COMMERCIAL",
           "work_class": "(empty)",
-          "count": 6
+          "count": 5
         },
         {
           "permit_type": "NEW DUPLEX",
@@ -513,15 +512,6 @@
         ],
         "Commercial": [
           {
-            "permit": "PRCOM20263930",
-            "date": "2026-11-24",
-            "type": "NEW COMMERCIAL",
-            "class": "",
-            "project": "",
-            "address_present": true,
-            "direct_record": false
-          },
-          {
             "permit": "PRCOM20252284",
             "date": "2026-08-24",
             "type": "NEW COMMERCIAL",
@@ -538,6 +528,15 @@
             "project": "",
             "address_present": true,
             "direct_record": false
+          },
+          {
+            "permit": "PRCOM20261509",
+            "date": "2026-08-28",
+            "type": "NEW COMMERCIAL",
+            "class": "",
+            "project": "",
+            "address_present": true,
+            "direct_record": false
           }
         ],
         "Addition": [],
@@ -546,11 +545,11 @@
       }
     },
     "Olathe, KS": {
-      "unique_sites": 142,
+      "unique_sites": 138,
       "multiple_permit_sites": 0,
       "permits_on_multiple_permit_sites": 0,
       "inspection_evidence": {
-        "field_not_published": 142
+        "field_not_published": 138
       },
       "timeline_dates": {
         "application_date": 0,
@@ -559,19 +558,19 @@
         "finaled_date": 0,
         "warnings": 0
       },
-      "count": 142,
-      "earliest_issue": "2026-08-17",
-      "latest_issue": "2026-12-11",
+      "count": 138,
+      "earliest_issue": "2026-08-18",
+      "latest_issue": "2026-12-15",
       "categories": {
-        "Single-family": 124,
+        "Single-family": 120,
         "Multifamily": 9,
         "Commercial": 9
       },
       "statuses": {
-        "Issued": 142
+        "Issued": 138
       },
       "link_kinds": {
-        "search": 142
+        "search": 138
       },
       "missing_address": 0,
       "missing_valuation": 0,
@@ -580,7 +579,7 @@
         {
           "permit_type": "Building - Residential",
           "work_class": "Single Family",
-          "count": 124
+          "count": 120
         },
         {
           "permit_type": "Building - Commercial",
@@ -702,34 +701,34 @@
       }
     },
     "Overland Park, KS": {
-      "unique_sites": 121,
+      "unique_sites": 119,
       "multiple_permit_sites": 0,
       "permits_on_multiple_permit_sites": 0,
       "inspection_evidence": {
-        "inspection_recorded": 90,
-        "date_not_reported": 31
+        "inspection_recorded": 89,
+        "date_not_reported": 30
       },
       "timeline_dates": {
-        "application_date": 121,
-        "last_inspection_date": 90,
-        "expiration_date": 121,
+        "application_date": 119,
+        "last_inspection_date": 89,
+        "expiration_date": 119,
         "finaled_date": 0,
         "warnings": 0
       },
-      "count": 121,
-      "earliest_issue": "2026-08-17",
+      "count": 119,
+      "earliest_issue": "2026-08-18",
       "latest_issue": "2026-12-14",
       "categories": {
-        "Single-family": 82,
-        "Addition": 29,
+        "Single-family": 81,
+        "Addition": 28,
         "Multifamily": 5,
         "Commercial": 5
       },
       "statuses": {
-        "Issued": 121
+        "Issued": 119
       },
       "link_kinds": {
-        "search": 121
+        "search": 119
       },
       "missing_address": 0,
       "missing_valuation": 0,
@@ -738,7 +737,7 @@
         {
           "permit_type": "Building (Residential)",
           "work_class": "New Single Family",
-          "count": 82
+          "count": 81
         },
         {
           "permit_type": "Building (Residential)",
@@ -747,12 +746,12 @@
         },
         {
           "permit_type": "Building (Residential)",
-          "work_class": "Addition + Remodel",
-          "count": 5
+          "work_class": "New Townhouse",
+          "count": 4
         },
         {
           "permit_type": "Building (Residential)",
-          "work_class": "New Townhouse",
+          "work_class": "Addition + Remodel",
           "count": 4
         },
         {
@@ -784,29 +783,29 @@
       "samples_by_category": {
         "Single-family": [
           {
-            "permit": "BLD-R-2026-01494",
-            "date": "2026-12-08",
-            "type": "Building (Residential)",
-            "class": "New Single Family",
-            "project": "SFR, Covered Porch and Finished Basement (2024 IRC)",
-            "address_present": true,
-            "direct_record": false
-          },
-          {
-            "permit": "BLD-R-2026-02007",
-            "date": "2026-12-08",
-            "type": "Building (Residential)",
-            "class": "New Single Family",
-            "project": "SFR, Covered Porch and Finished Basement (2024 IRC)",
-            "address_present": true,
-            "direct_record": false
-          },
-          {
             "permit": "BLD-R-2026-02026",
             "date": "2026-12-09",
             "type": "Building (Residential)",
             "class": "New Single Family",
             "project": "SFR, Covered Porch and Finished Basement (2024 IRC)",
+            "address_present": true,
+            "direct_record": false
+          },
+          {
+            "permit": "BLD-R-2026-02217",
+            "date": "2026-12-09",
+            "type": "Building (Residential)",
+            "class": "New Single Family",
+            "project": "SFR, Covered Porch and Unf Basement (2024 IRC)",
+            "address_present": true,
+            "direct_record": false
+          },
+          {
+            "permit": "BLD-R-2026-02201",
+            "date": "2026-12-10",
+            "type": "Building (Residential)",
+            "class": "New Single Family",
+            "project": "SFR, Covered Porch and Finished Basement (2018 IRC)",
             "address_present": true,
             "direct_record": false
           }

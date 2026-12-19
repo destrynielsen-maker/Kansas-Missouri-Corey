@@ -1,31 +1,31 @@
 {
-  "source_snapshot": "2026-12-18T13:20:21+00:00",
-  "total_records": 677,
+  "source_snapshot": "2026-12-19T13:19:51+00:00",
+  "total_records": 670,
   "site_stats": {
-    "unique_sites": 661,
+    "unique_sites": 654,
     "multiple_permit_sites": 6,
     "permits_on_multiple_permit_sites": 22
   },
   "by_category": {
-    "Single-family": 461,
+    "Single-family": 454,
     "Commercial": 88,
     "Addition": 86,
     "Multifamily": 42
   },
   "by_state": {
-    "MO": 432,
+    "MO": 425,
     "KS": 245
   },
   "direct_record_count": 0,
-  "public_search_count": 677,
+  "public_search_count": 670,
   "issues_to_review": [],
   "jurisdictions": {
     "Independence, MO": {
-      "unique_sites": 28,
+      "unique_sites": 27,
       "multiple_permit_sites": 0,
       "permits_on_multiple_permit_sites": 0,
       "inspection_evidence": {
-        "field_not_published": 28
+        "field_not_published": 27
       },
       "timeline_dates": {
         "application_date": 0,
@@ -34,20 +34,20 @@
         "finaled_date": 0,
         "warnings": 0
       },
-      "count": 28,
-      "earliest_issue": "2026-08-20",
+      "count": 27,
+      "earliest_issue": "2026-08-21",
       "latest_issue": "2026-12-08",
       "categories": {
-        "Single-family": 13,
+        "Single-family": 12,
         "Addition": 8,
         "Commercial": 4,
         "Multifamily": 3
       },
       "statuses": {
-        "Status not published": 28
+        "Status not published": 27
       },
       "link_kinds": {
-        "search": 28
+        "search": 27
       },
       "missing_address": 0,
       "missing_valuation": 0,
@@ -56,7 +56,7 @@
         {
           "permit_type": "Residential",
           "work_class": "Single Family New Construction",
-          "count": 13
+          "count": 12
         },
         {
           "permit_type": "Residential",
@@ -211,45 +211,45 @@
       }
     },
     "Kansas City, MO": {
-      "unique_sites": 303,
+      "unique_sites": 299,
       "multiple_permit_sites": 6,
       "permits_on_multiple_permit_sites": 22,
       "inspection_evidence": {
         "date_not_reported": 194,
-        "inspection_recorded": 125
+        "inspection_recorded": 121
       },
       "timeline_dates": {
-        "application_date": 319,
-        "last_inspection_date": 125,
+        "application_date": 315,
+        "last_inspection_date": 121,
         "expiration_date": 0,
         "finaled_date": 0,
         "warnings": 0
       },
-      "count": 319,
-      "earliest_issue": "2026-08-20",
+      "count": 315,
+      "earliest_issue": "2026-08-21",
       "latest_issue": "2026-12-14",
       "categories": {
-        "Single-family": 177,
+        "Single-family": 173,
         "Commercial": 66,
         "Addition": 51,
         "Multifamily": 25
       },
       "statuses": {
-        "Issued": 315,
+        "Issued": 311,
         "Open-Active": 3,
         "Issued - Subject To Conditions": 1
       },
       "link_kinds": {
-        "search": 319
+        "search": 315
       },
       "missing_address": 0,
-      "missing_valuation": 318,
+      "missing_valuation": 314,
       "zero_valuation": 0,
       "top_types": [
         {
           "permit_type": "CPPU - Building (Residential)",
           "work_class": "Single Family - New",
-          "count": 177
+          "count": 173
         },
         {
           "permit_type": "CPPU - Building (Commercial)",
@@ -280,8 +280,8 @@
       "samples_by_category": {
         "Single-family": [
           {
-            "permit": "CPBR-2026-02889",
-            "date": "2026-12-11",
+            "permit": "CPBR-2026-03057",
+            "date": "2026-12-14",
             "type": "CPPU - Building (Residential)",
             "class": "Single Family - New",
             "project": "",
@@ -289,17 +289,17 @@
             "direct_record": false
           },
           {
-            "permit": "CPBR-2026-02890",
-            "date": "2026-12-11",
+            "permit": "CPBR-2026-02570",
+            "date": "2026-10-13",
             "type": "CPPU - Building (Residential)",
             "class": "Single Family - New",
-            "project": "",
+            "project": "SINGLE FAMILY",
             "address_present": true,
             "direct_record": false
           },
           {
-            "permit": "CPBR-2026-03041",
-            "date": "2026-12-11",
+            "permit": "CPBR-2026-02762",
+            "date": "2026-11-19",
             "type": "CPPU - Building (Residential)",
             "class": "Single Family - New",
             "project": "",
@@ -367,15 +367,6 @@
         ],
         "Addition": [
           {
-            "permit": "CPBR-2026-03049",
-            "date": "2026-12-11",
-            "type": "CPPU - Building (Residential)",
-            "class": "Single Family - Addition",
-            "project": "",
-            "address_present": true,
-            "direct_record": false
-          },
-          {
             "permit": "CPBR-2026-02719",
             "date": "2026-12-12",
             "type": "CPPU - Building (Residential)",
@@ -392,6 +383,15 @@
             "project": "",
             "address_present": true,
             "direct_record": false
+          },
+          {
+            "permit": "CPBR-2026-02855",
+            "date": "2026-11-24",
+            "type": "CPPU - Building (Residential)",
+            "class": "Single Family - Addition",
+            "project": "",
+            "address_present": true,
+            "direct_record": false
           }
         ],
         "Remodel": [],
@@ -399,42 +399,42 @@
       }
     },
     "Lee's Summit, MO": {
-      "unique_sites": 85,
+      "unique_sites": 83,
       "multiple_permit_sites": 0,
       "permits_on_multiple_permit_sites": 0,
       "inspection_evidence": {
-        "field_not_published": 85
+        "field_not_published": 83
       },
       "timeline_dates": {
         "application_date": 0,
         "last_inspection_date": 0,
-        "expiration_date": 84,
+        "expiration_date": 82,
         "finaled_date": 0,
         "warnings": 0
       },
-      "count": 85,
-      "earliest_issue": "2026-08-20",
+      "count": 83,
+      "earliest_issue": "2026-08-21",
       "latest_issue": "2026-12-17",
       "categories": {
-        "Single-family": 76,
+        "Single-family": 74,
         "Commercial": 5,
         "Multifamily": 4
       },
       "statuses": {
-        "Issued": 84,
+        "Issued": 82,
         "Issued - Partial": 1
       },
       "link_kinds": {
-        "search": 85
+        "search": 83
       },
       "missing_address": 0,
-      "missing_valuation": 85,
+      "missing_valuation": 83,
       "zero_valuation": 0,
       "top_types": [
         {
           "permit_type": "NEW SINGLE FAMILY",
           "work_class": "(empty)",
-          "count": 76
+          "count": 74
         },
         {
           "permit_type": "NEW COMMERCIAL",
@@ -455,25 +455,25 @@
       "samples_by_category": {
         "Single-family": [
           {
-            "permit": "PRRES20264936",
-            "date": "2026-12-11",
-            "type": "NEW SINGLE FAMILY",
-            "class": "",
-            "project": "",
-            "address_present": true,
-            "direct_record": false
-          },
-          {
-            "permit": "PRRES20264937",
-            "date": "2026-12-11",
-            "type": "NEW SINGLE FAMILY",
-            "class": "",
-            "project": "",
-            "address_present": true,
-            "direct_record": false
-          },
-          {
             "permit": "PRRES20265825",
+            "date": "2026-12-16",
+            "type": "NEW SINGLE FAMILY",
+            "class": "",
+            "project": "",
+            "address_present": true,
+            "direct_record": false
+          },
+          {
+            "permit": "PRRES20265836",
+            "date": "2026-12-16",
+            "type": "NEW SINGLE FAMILY",
+            "class": "",
+            "project": "",
+            "address_present": true,
+            "direct_record": false
+          },
+          {
+            "permit": "PRRES20265837",
             "date": "2026-12-16",
             "type": "NEW SINGLE FAMILY",
             "class": "",
@@ -611,6 +611,15 @@
       "samples_by_category": {
         "Single-family": [
           {
+            "permit": "BR26-1440",
+            "date": "2026-11-30",
+            "type": "Building - Residential",
+            "class": "Single Family",
+            "project": "SFR",
+            "address_present": true,
+            "direct_record": false
+          },
+          {
             "permit": "BR26-1465",
             "date": "2026-12-11",
             "type": "Building - Residential",
@@ -620,17 +629,8 @@
             "direct_record": false
           },
           {
-            "permit": "BR26-1418",
-            "date": "2026-11-18",
-            "type": "Building - Residential",
-            "class": "Single Family",
-            "project": "SFR",
-            "address_present": true,
-            "direct_record": false
-          },
-          {
-            "permit": "BR26-1440",
-            "date": "2026-11-30",
+            "permit": "BR26-1527",
+            "date": "2026-12-15",
             "type": "Building - Residential",
             "class": "Single Family",
             "project": "SFR",
